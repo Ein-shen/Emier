@@ -6,6 +6,9 @@ import { Login } from './user/Login'
 import { Signup } from './user/Signup'
 import { Dashboard } from './user/Dashboard'
 import { Settings } from './user/components/Settings'
+import { Overview } from './user/components/Overview'
+import { Task } from './user/components/Task'
+
 
 function App() {
   return (
@@ -15,7 +18,9 @@ function App() {
       <Route path="/signup" element={<Signup />} />
 
       <Route path="/dashboard" element={<Dashboard />}>
-        <Route path="settings" element={<Settings />} />
+        <Route path="/dashboard/settings" element={<Settings />} />
+        <Route path="/dashboard/overview" element={<Overview />} />
+        <Route path="/dashboard/task" element={<Task />} />
       </Route>
     </Routes>
   )
