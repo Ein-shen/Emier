@@ -32,9 +32,9 @@ export const Login = () => {
   }
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-y-auto py-8 px-4">
+    <div className="relative min-h-screen bg-gray-300 flex items-center justify-center overflow-y-auto py-8 px-4">
 
-      <div className="relative z-10 bg-white/20 backdrop-blur-md p-6 sm:p-8 rounded-xl shadow-2xl w-full max-w-md">
+      <div className="relative z-10  bg-white backdrop-blur-md p-6 sm:p-8 rounded-xl shadow-2xl w-full max-w-md">
 
         <div className="flex flex-col items-center gap-1 mb-4 sm:mb-6">
           <p className="font-bold text-sm sm:text-base">
