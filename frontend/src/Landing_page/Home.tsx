@@ -1,6 +1,8 @@
 //  import { useState } from "react"
 import { Link } from "react-router-dom"
-
+import { About } from "./About_Landing"
+import { Support_Landing } from "./Support_Landing"
+ 
 export const Home = () => {
 
 
@@ -61,6 +63,11 @@ export const Home = () => {
           You need this for your daily subsity
 
         </div>
+      </div>
+
+      <div className="gap-4 pt-10">
+        <About />
+        <Support_Landing />
       </div>
 
     </div>
