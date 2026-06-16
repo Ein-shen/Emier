@@ -8,7 +8,7 @@ export const Home = () => {
 
 
   return (
-    <div>
+    <div className=" animate-fade-in">
       <header >
         <div className="flex justify-between h-16 flex flex-row border-b border-b-1 bg-green-300 border-black items-center">
             <h1 className="text-left px-6 font-bold text-lg"> 
