@@ -90,7 +90,7 @@ export const Signup = () => {
           <button
             type="submit"
             disabled={loading}
-            className="bg-blue-500 border hover:bg-blue-600 disabled:opacity-60 py-2 rounded-lg text-sm sm:text-base"
+            className="bg-blue-500 hover:bg-blue-600 py-2 rounded-lg text-white text-sm sm:text-base"
           >
             {loading ? 'Signing up...' : 'Signup'}
           </button>
@@ -113,7 +113,7 @@ export const Signup = () => {
 
         <p className="text-center text-xs sm:text-sm mt-4">
           Already have an account?{' '}
-          <Link to="/login" className="text-blue-300 hover:underline">
+          <Link to="/login" className="text-blue-500 hover:underline">
             Log in
           </Link>
         </p>
