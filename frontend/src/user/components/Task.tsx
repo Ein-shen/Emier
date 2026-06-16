@@ -2,6 +2,11 @@
 
 export const Task = () => {
   return (
-    <div>Task</div>
+    <div>
+      <header className="font-bold text-xl text-xl ">
+        Task
+
+      </header>
+    </div>
   )
 }
