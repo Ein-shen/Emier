@@ -43,8 +43,8 @@ export const Signup = () => {
   }
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-y-auto py-8 px-4">
-      <div className="relative z-10 bg-white/20 backdrop-blur-md p-6 sm:p-8 rounded-xl shadow-2xl w-full max-w-md">
+    <div className="relative bg-gray-300 min-h-screen flex items-center justify-center overflow-y-auto py-8 px-4">
+      <div className="relative z-10 bg-white  backdrop-blur-md p-6 sm:p-8 rounded-xl shadow-2xl w-full max-w-md">
         <div className="flex flex-col items-center gap-1 mb-4 sm:mb-6">
           <p className="font-bold flex flex-row items-center gap-2 text-sm sm:text-base">
             Welcome to reservar system
