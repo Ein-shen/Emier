@@ -22,7 +22,7 @@ export const Support = () => {
 
         <header className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <h1 className="font-bold text-xl">
-            Profile
+            Support
           </h1>
         </header>
 
