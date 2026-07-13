@@ -33,7 +33,7 @@ function App() {
       <div
         role="status"
         aria-live="polite"
-        className="flex flex-col items-center justify-center gap-6 theme-bg h-screen"
+        className="flex flex-col bg-gray-300 items-center justify-center gap-6 t h-screen"
       >
         <h1 className="font-bold italic theme-text text-xl sm:text-2xl md:text-3xl tracking-wide whitespace-nowrap">
           <span className="text-[#A8D38D]">Emier</span>
