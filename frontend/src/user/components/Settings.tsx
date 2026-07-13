@@ -6,7 +6,7 @@ export const Settings = () => {
 
   const navigate = useNavigate()
   return (
-    <div> 
+    <div className=""> 
 
       <div className="relative flex flex-row items-center gap-2">
 
