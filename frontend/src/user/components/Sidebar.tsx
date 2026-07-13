@@ -81,7 +81,7 @@ export const Sidebar = () => {
               <button
                 key={label}
                 onClick={() => handleNavigate(path)}
-                className={`w-full rounded-md border border-gray-300 p-2 px-5 text-left font-bold text-md transition-colors hover:bg-green-300 ${
+                className={`w-full rounded-md border border-black-300 p-2 px-5 text-left font-bold text-md transition-colors hover:bg-green-300 ${
                   isActive ? 'bg-green-300' : 'bg-green-200'
                 }`}
               >
