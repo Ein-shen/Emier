@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom"
 import { About } from "./About_Landing"
 import { Support_Landing } from "./Support_Landing"
- 
+import { Footer } from "./Footer"
 export const Home = () => {
 
 
@@ -10,7 +10,7 @@ export const Home = () => {
 
 
   return (
-    <div className=" animate-fade-in">
+    <div className=" animate-fade-in  ">
       <header >
         <div className="flex justify-between h-16 flex flex-row border-b border-b-1 bg-green-300 border-black items-center">
             <h1 className="text-left px-6 font-bold text-lg"> 
@@ -65,9 +65,10 @@ export const Home = () => {
         </div>
       </div>
 
-      <div className="gap-4 pt-10">
+      <div className="flex flex-col space-y-12 pb-10 pt-10">
         <About />
         <Support_Landing />
+        <Footer />
       </div>
 
     </div>
