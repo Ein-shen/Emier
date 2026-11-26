@@ -13,13 +13,13 @@ export const Sidebar = () => {
         <div className="flex flex-col gap-3 items-center justify-center w-ful ">
           <button 
             onClick={() => navigate('/dashboard/overview')}
-            className="border border-1 rounded-md font-bold text-md w-full text-left py-2 px-5">
+            className="border border-1 rounded-md font-bold theme-hover bg-green-300 hover:black/20 text-md w-full text-left py-2 px-5">
             Overiew
           </button>
 
           <button 
            onClick={() => navigate('/dashboard/task')}
-           className="border w-full border-1 rounded-md font-bold text-left text-md items-center py-2 px-5">
+           className="border w-full border-1 theme-hover bg-green-300 hover:black/20 rounded-md font-bold text-left text-md items-center py-2 px-5">
            Task
           </button>
         </div>
