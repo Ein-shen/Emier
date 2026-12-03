@@ -1,10 +1,13 @@
+ 
 
-
-
-const Login = () => {
+export const Login = () => {
   return (
-    <div>Login</div>
+    <div>
+      <div>
+        <h1 className="font-bold text-xl">
+        helloe this is the login
+        </h1>
+      </div>
+    </div>
   )
 }
-
-export default Login
