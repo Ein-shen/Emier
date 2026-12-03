@@ -2,7 +2,13 @@
 
 export const Navbar = () => {
   return (
-    <div>Navbar</div>
+    <div>
+      <div>
+        <h1 className="font-bold text-md">
+          this is the navbar
+        </h1>
+      </div>
+    </div>
   )
 }
  
