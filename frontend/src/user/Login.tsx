@@ -1,12 +1,91 @@
- 
+
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 export const Login = () => {
+
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+
+    console.log('Email:', email)
+    console.log('Password:', password)
+  }
+
   return (
-    <div>
-      <div>
-        <h1 className="font-bold text-xl">
-        helloe this is the login
+    <div className="relative min-h-screen flex items-center justify-center overflow-y-auto py-8 px-4">
+
+      <div className="relative z-10 bg-white/20 backdrop-blur-md p-6 sm:p-8 rounded-xl shadow-2xl w-full max-w-md">
+
+        <div className="flex flex-col items-center gap-1 mb-4 sm:mb-6">
+          <p className="font-bold text-sm sm:text-base">
+            Welcome to reservar system
+          </p>
+        </div>
+
+        <h1 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-center">
+          Welcome Back!
         </h1>
+
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col gap-3 sm:gap-4"
+        >
+
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            className="border bg-transparent rounded-lg px-4 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            className="border bg-transparent rounded-lg px-4 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+
+          <button
+            type="submit"
+            className="bg-blue-500 hover:bg-blue-600 py-2 rounded-lg text-white text-sm sm:text-base"
+          >
+            Login
+          </button>
+
+        </form>
+
+        <div className="flex items-center my-3 sm:my-4">
+          <hr className="flex-1" />
+          <span className="mx-3 text-gray-400 text-xs sm:text-sm">or</span>
+          <hr className="flex-1" />
+        </div>
+
+        <button
+          type="button"
+          className="w-full border hover:bg-white/20 py-2 rounded-lg flex items-center justify-center gap-2 text-sm sm:text-base"
+        >
+          <img
+            src="https://www.google.com/favicon.ico"
+            className="w-4 h-4 sm:w-5 sm:h-5"
+            alt="Google"
+          />
+          Continue with Google
+        </button>
+
+        <p className="text-center text-xs sm:text-sm mt-4">
+          Don't have an account?{' '}
+          <Link to="/signup" className="text-blue-500 hover:underline">
+            Sign up
+          </Link>
+        </p>
+
       </div>
     </div>
   )
