@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom'
 
 export const Login = () => {
 
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  //  const [username, setUsername] = useState<string> ('')
+   const [password, setPassword] = useState<string> ('')
+   const [email, setEmail] = useState<string> ('')
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
