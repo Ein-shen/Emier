@@ -1,6 +1,12 @@
- 
+//  import { useState } from "react"
+import { Link } from "react-router-dom"
 
 export const Home = () => {
+
+
+   
+
+
   return (
     <div>
       <header >
@@ -14,9 +20,11 @@ export const Home = () => {
 
             <div className="gap-2 pr-5">
 
-            <button className="p-2 border border-1 rounded-md text-xs font-bold">
+            <Link to="/signup"
+              
+              className="p-2 border border-1 rounded-md text-xs font-bold">
               Signup
-            </button>
+            </Link>
 
             </div>
            
