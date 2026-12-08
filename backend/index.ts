@@ -7,6 +7,9 @@ import { db } from "./firebase";
 
 
 import deleteRouter from "./src/routes/delete";
+import getRouter from "./src/routes/get";
+import putRouter from "./src/routes/put";
+import postRouter from "./src/routes/post";
 
 const app = express();
 
@@ -15,6 +18,9 @@ app.use(express.json());
 
 // Register DELETE routes
 app.use(deleteRouter);
+app.use(getRouter);
+app.use(postRouter);
+app.use(putRouter);
 
 app.get("/", (_req, res) => {
   res.send("API is running");
