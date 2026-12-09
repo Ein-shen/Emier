@@ -12,7 +12,7 @@ export const Login = () => {
     e.preventDefault()
 
     console.log('Email:', email)
-    console.log('Password:', password)
+    // console.log('Password:', password)
   }
 
   return (
