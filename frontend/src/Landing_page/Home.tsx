@@ -31,6 +31,38 @@ export const Home = () => {
         </div>
       </header>
 
+      <div className=" flex flex-row bg-gray-300   pt-10">
+        <div className=" w-full  flex flex-col gap-8 p-6 ">
+
+          <h1 className=" font-bold text-xl text-center" >
+             This is Emier your Deadline management web App Allow you to do your work and reminds you via email for the deadline 
+
+          </h1>
+          <div className="space-x-4 items-right ">
+            <Link 
+              to="/login"
+              className="border border-2 rounded-md font-bold text-md p-2">
+
+              Log in
+            </Link>
+
+            <button className="border border-2 rounded-md font-bold text-md p-2">
+
+              Learn more
+            </button>
+
+          </div>
+
+        
+           
+        </div>
+
+        <div className=" w-full font-bold text-xl text-center ">
+          You need this for your daily subsity
+
+        </div>
+      </div>
+
     </div>
   )
 }
