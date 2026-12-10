@@ -1,16 +1,19 @@
-
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
+import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
-// Firebase configuration
 const firebaseConfig = {
-  // Paste your Firebase config here
+  apiKey: "AIzaSyAMSKt07pGZllzucNQRVLuDROVywDbHQ9g",
+  authDomain: "emier-9936f.firebaseapp.com",
+  projectId: "emier-9936f",
+  storageBucket: "emier-9936f.firebasestorage.app",
+  messagingSenderId: "407972641948",
+  appId: "1:407972641948:web:97ba379c1ac905b0ba4159",
+  measurementId: "G-GEQS6W9CC6"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Initialize Firebase services
 export const auth = getAuth(app);
+export const googleProvider = new GoogleAuthProvider();
 export const db = getFirestore(app);
