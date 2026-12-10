@@ -1,5 +1,7 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import { createUserWithEmailAndPassword, signInWithPopup } from "firebase/auth"
+import { auth, googleProvider } from "../Firebase"
 
 export const Signup = () => {
   const [password, setPassword] = useState<string>('')
@@ -7,24 +9,36 @@ export const Signup = () => {
   const [email, setEmail] = useState<string>('')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState<boolean>(false)
+  const navigate = useNavigate()
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError(null)
+ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault()
+  setError(null)
 
-    if (password !== confirmPassword) {
-      setError('Passwords do not match')
-      return
-    }
+  if (password !== confirmPassword) {
+    setError('Passwords do not match')
+    return
+  }
 
-    setLoading(true)
+  setLoading(true)
+  try {
+    await createUserWithEmailAndPassword(auth, email, password)
+    navigate('/dashboard')
+  } catch (err) {
+    setError(err instanceof Error ? err.message : 'Something went wrong')
+  } finally {
+    setLoading(false)
+  }
+}
+
+  const handleGoogle = async () => {
+    setError('')
     try {
-      // your signup request here
-      console.log(email, password)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong')
-    } finally {
-      setLoading(false)
+      await signInWithPopup(auth, googleProvider)
+      navigate('/dashboard')
+
+    } catch (err: any) {
+      setError(err.message)
     }
   }
 
@@ -90,6 +104,7 @@ export const Signup = () => {
 
         <button
           type="button"
+          onClick={handleGoogle}
           className="w-full border hover:bg-white/20 py-2 rounded-lg flex items-center justify-center gap-2 text-sm sm:text-base"
         >
           <img src="https://www.google.com/favicon.ico" className="w-4 h-4 sm:w-5 sm:h-5" alt="Google" />
