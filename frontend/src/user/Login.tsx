@@ -1,18 +1,34 @@
-
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth'
+import { auth, googleProvider } from '../Firebase'
 
 export const Login = () => {
 
-  //  const [username, setUsername] = useState<string> ('')
-   const [password, setPassword] = useState<string> ('')
-   const [email, setEmail] = useState<string> ('')
+  const [password, setPassword] = useState<string>('')
+  const [email, setEmail] = useState<string>('')
+  const [error, setError] = useState<string>('')
+  const navigate = useNavigate()
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setError('')
+    try {
+      await signInWithEmailAndPassword(auth, email, password)
+      navigate('/dashboard')
+    } catch (err: any) {
+      setError(err.message)
+    }
+  }
 
-    console.log('Email:', email)
-    // console.log('Password:', password)
+  const handleGoogle = async () => {
+    setError('')
+    try {
+      await signInWithPopup(auth, googleProvider)
+      navigate('/dashboard')
+    } catch (err: any) {
+      setError(err.message)
+    }
   }
 
   return (
@@ -53,6 +69,8 @@ export const Login = () => {
             className="border bg-transparent rounded-lg px-4 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
 
+          {error && <p className="text-red-500 text-sm">{error}</p>}
+
           <button
             type="submit"
             className="bg-blue-500 hover:bg-blue-600 py-2 rounded-lg text-white text-sm sm:text-base"
@@ -70,6 +88,7 @@ export const Login = () => {
 
         <button
           type="button"
+          onClick={handleGoogle}
           className="w-full border hover:bg-white/20 py-2 rounded-lg flex items-center justify-center gap-2 text-sm sm:text-base"
         >
           <img
