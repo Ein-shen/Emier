@@ -29,3 +29,18 @@
   .animation-delay-800 { animation-delay: 800ms; }
   .animation-delay-900 { animation-delay: 900ms; }
   .animation-delay-1000 { animation-delay: 1000ms; }
+
+
+
+.theme-bg { background-color: var(--bg-color); }
+.theme-gradient { background-image: var(--bg-gradient); }
+.theme-card { background-color: var(--card-color); }
+.theme-text { color: var(--text-color); }
+.theme-muted { color: var(--muted-color); }
+.theme-border { border-color: rgb(var(--border-color) / 20%); }
+.theme-overlay { background-color: var(--overlay-color); }
+
+.theme-hover:hover {
+  background-color: var(--hover-color);
+  color: var(--hover-text-color);
+}
