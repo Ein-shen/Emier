@@ -2,8 +2,10 @@ import { Signout } from "../Signout"
 import { ChevronDown } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
 import { ChevronRight } from "lucide-react"
+import { useNavigate } from "react-router-dom"
 
 export const Navbar = () => {
+  const navigate = useNavigate()
 
   // true = dropdown open, false = dropdown closed
   const [showAccount, setShowAccount] = useState(false)
@@ -68,13 +70,15 @@ export const Navbar = () => {
 
               <div className="  w-full p-4">
 
-                <div className="border-b border-1 w-48 flex justify-between pl-3 py-4 p-3 items-center rounded-md">
+                <div 
+                   onClick={() => navigate("/dashboard/profile")}
+                  className="border-b border-1 w-48 flex justify-between pl-3 py-4 p-3 items-center rounded-md">
                   <div className="flex flex-row">
                      <span className="border border-1 rounded-full p-5">
 
                       </span>
                       <button 
-                      // onClick={""}
+                     
                       className="p-2 text-sm text-left">
                       Profile
                     </button>
@@ -94,13 +98,13 @@ export const Navbar = () => {
               </div>
 
               <button 
-                // onClick={""}
+                onClick={() => navigate("/dashboard/settings")}
                 className="p-2 text-sm text-left border-b border-b-1 ">
                 Settings
               </button>
 
               <button 
-                // onClick={""}
+                onClick={() => navigate("/dashboard/support")}
                 className="p-2 text-sm text-left border-b border-b-1 ">
                 Support
               </button>
