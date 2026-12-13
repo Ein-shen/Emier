@@ -8,23 +8,21 @@ export const Profile = () => {
       const navigate = useNavigate()
   return (
     <div> 
+      <div className="relative flex flex-row items-center gap-2">
 
-      <div className="flex flex-row gap-2 items-center ">
-
-        <button 
+        <button
           onClick={() => navigate(-1)}
-        
-          className="">
+          className="z-10"
+        >
           <ArrowLeft />
-
         </button>
-        <header>
-          Profile
+
+        <header className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <h1 className="font-bold text-xl">
+            Profile
+          </h1>
         </header>
 
-        
-
-        
       </div>
       
     </div>
