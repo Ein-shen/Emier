@@ -10,7 +10,7 @@ export const Dashboard = () => {
       <Navbar />
       <Sidebar />
 
-      <main className="w-full min-w-0 ml-0 px-4 pt-28 sm:px-6 md:ml-64 md:w-[calc(100%-16rem)] md:px-6 md:pt-16 lg:px-8">
+      <main className="w-full min-w-0 ml-0 px-4 pt-28 sm:px-6 md:ml-54 md:w-[calc(100%-16rem)] md:px-6 md:pt-16 lg:px-8">
         <div className="w-full">
           <Outlet />
         </div>
