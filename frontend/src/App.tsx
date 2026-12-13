@@ -1,5 +1,10 @@
 import './index.css'
-import { Routes, Route } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { onAuthStateChanged, type User } from 'firebase/auth'
+import { PulseLoader } from 'react-spinners'
+
+import { auth } from './Firebase'
 
 import { Home } from './Landing_page/Home'
 import { Login } from './user/Login'
@@ -11,21 +16,52 @@ import { Task } from './user/components/Task'
 import { Support } from './user/components/Support'
 import { Profile } from './user/components/Profile'
 
-
 function App() {
+  const [user, setUser] = useState<User | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      setUser(firebaseUser)
+      setLoading(false)
+    })
+    return unsubscribe
+  }, [])
+
+  if (loading) {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex flex-col items-center justify-center gap-6 theme-bg h-screen"
+      >
+        <h1 className="font-bold italic theme-text text-xl sm:text-2xl md:text-3xl tracking-wide whitespace-nowrap">
+          <span className="text-[#A8D38D]">Emier</span>
+        </h1>
+        <PulseLoader color="#A8D38D" size={12} margin={4} />
+      </div>
+    )
+  }
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
+      <Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <Login />} />
+      <Route path="/signup" element={user ? <Navigate to="/dashboard" replace /> : <Signup />} />
 
-      <Route path="/dashboard" element={<Dashboard />}>
-        <Route path="/dashboard/settings" element={<Settings />} />
-        <Route path="/dashboard/support" element={<Support />} />
-         <Route path="/dashboard/profile" element={<Profile />} />
-        <Route path="/dashboard/overview" element={<Overview />} />
-        <Route path="/dashboard/task" element={<Task />} />
+      <Route
+        path="/dashboard"
+        element={user ? <Dashboard /> : <Navigate to="/login" replace />}
+      >
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<Overview />} />
+        <Route path="task" element={<Task />} />
+        <Route path="profile" element={<Profile />} />
+        <Route path="settings" element={<Settings />} />
+        <Route path="support" element={<Support />} />
       </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }
