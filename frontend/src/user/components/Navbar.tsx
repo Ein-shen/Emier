@@ -1,37 +1,32 @@
-import { Signout } from "../Signout"
-import { ChevronDown } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
-import { ChevronRight } from "lucide-react"
-import { useNavigate } from "react-router-dom"
-import { Settings } from "lucide-react"
-import { Shield } from "lucide-react"
-import { LogOut } from "lucide-react"
+import { useNavigate, useLocation } from "react-router-dom"
+import { ChevronDown, ChevronRight, Settings, Shield, LogOut } from "lucide-react"
+import { Signout } from "../Signout"
 
 export const Navbar = () => {
   const navigate = useNavigate()
+  const location = useLocation()
 
-  // true = dropdown open, false = dropdown closed
   const [showAccount, setShowAccount] = useState(false)
-
-  // Reference to the dropdown container
   const menuRef = useRef<HTMLDivElement>(null)
 
+  // Close the menu whenever the route changes
   useEffect(() => {
+    setShowAccount(false)
+  }, [location.pathname])
 
+  // Close on outside click or Escape
+  useEffect(() => {
     if (!showAccount) return
 
-    // Detect clicks outside
     const handleClickOutside = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
         setShowAccount(false)
       }
     }
 
-    // Close when pressing Escape
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setShowAccount(false)
-      }
+      if (e.key === "Escape") setShowAccount(false)
     }
 
     document.addEventListener("mousedown", handleClickOutside)
@@ -41,24 +36,26 @@ export const Navbar = () => {
       document.removeEventListener("mousedown", handleClickOutside)
       document.removeEventListener("keydown", handleEscape)
     }
-
   }, [showAccount])
+
+  // Navigate and close the menu
+  const go = (path: string) => {
+    setShowAccount(false)
+    navigate(path)
+  }
 
   return (
     <div className="w-full">
-
       <div className="h-16 flex items-center justify-between px-6 bg-green-300 border-b border-black">
-
-        <h1 className="font-bold text-lg pl-12">
-          Boomier
-        </h1>
+        <h1 className="font-bold text-lg pl-12">Boomier</h1>
 
         {/* Account Dropdown */}
         <div ref={menuRef} className="relative">
-
           <button
             type="button"
-            onClick={() => setShowAccount(!showAccount)}
+            onClick={() => setShowAccount((prev) => !prev)}
+            aria-haspopup="menu"
+            aria-expanded={showAccount}
             className="rounded-md p-1"
           >
             <ChevronDown
@@ -67,75 +64,59 @@ export const Navbar = () => {
             />
           </button>
 
-          {/* Dropdown Content */}
           {showAccount && (
-            <div className="absolute border border-1  flex flex-col   items-left rounded-md right-0 top-full mt-2 w-56 rounded-xl shadow-lg bg-white z-50">
+            <div
+              role="menu"
+              className="absolute right-0 top-full mt-2 w-56 border rounded-xl shadow-lg bg-white z-50 p-2 flex flex-col"
+            >
+              {/* Profile */}
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => go("/dashboard/profile")}
+                className="flex items-center justify-between w-full p-3 text-sm text-left border-b rounded-md hover:bg-gray-100"
+              >
+                <span className="flex items-center gap-3">
+                  <span className="border rounded-full p-4" />
+                  Profile
+                </span>
+                <ChevronRight size={18} />
+              </button>
 
-              <div className="  w-full p-4">
-
-                <div 
-                   onClick={() => navigate("/dashboard/profile")}
-                  className="border-b border-1 w-48 flex justify-between pl-3 py-4 p-3 items-center rounded-md">
-                  <div className="flex flex-row">
-                     <span className="border border-1 rounded-full p-5">
-
-                      </span>
-                      <button 
-                     
-                      className="p-2 text-sm text-left">
-                      Profile
-                    </button>
-
-                  </div>
-                 
-
-                <div className="relative">
-                  <span>
-                    <ChevronRight />
-                  </span>
-                </div>
-
-                </div>
-                
-                
-              </div>
-
-              <button 
-                onClick={() => navigate("/dashboard/settings")}
-                className="p-2 text-sm text-left border-b border-b-1 flex flex-row items-center gap-2">
-
-                <Settings />
+              {/* Settings */}
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => go("/dashboard/settings")}
+                className="flex items-center gap-2 w-full p-3 text-sm text-left border-b rounded-md hover:bg-gray-100"
+              >
+                <Settings size={18} />
                 Settings
-
-                
               </button>
 
-              <button 
-                onClick={() => navigate("/dashboard/support")}
-                className="p-2 text-sm text-left border-b border-b-1 flex flex-row items-center gap-2 ">
-
-               <Shield />
+              {/* Support */}
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => go("/dashboard/support")}
+                className="flex items-center gap-2 w-full p-3 text-sm text-left border-b rounded-md hover:bg-gray-100"
+              >
+                <Shield size={18} />
                 Support
-
-                
               </button>
 
-
-              <button className="p-2 text-sm text-left flex flex-row items-center gap-2">
-                <LogOut />
+              {/* Logout */}
+              <div
+                role="menuitem"
+                className="flex items-center gap-2 w-full p-3 text-sm rounded-md hover:bg-gray-100"
+              >
+                <LogOut size={18} />
                 <Signout />
-
-              </button>
-              
-
-
+              </div>
             </div>
           )}
-
         </div>
-
       </div>
-
     </div>
   )
 }
