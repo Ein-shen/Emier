@@ -1,6 +1,7 @@
 import { Signout } from "../Signout"
 import { ChevronDown } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
+import { ChevronRight } from "lucide-react"
 
 export const Navbar = () => {
 
@@ -63,23 +64,52 @@ export const Navbar = () => {
 
           {/* Dropdown Content */}
           {showAccount && (
-            <div className="absolute border border-1  flex flex-col   items-center rounded-md right-0 top-full mt-2 w-46 rounded-xl shadow-lg bg-white z-50">
+            <div className="absolute border border-1  flex flex-col   items-left rounded-md right-0 top-full mt-2 w-56 rounded-xl shadow-lg bg-white z-50">
 
-              <button className="p-2 text-sm">
-                <Signout />
-              </button>
-              
+              <div className="  w-full p-4">
+
+                <div className="border-b border-1 w-48 flex justify-between pl-3 py-4 p-3 items-center rounded-md">
+                  <div className="flex flex-row">
+                     <span className="border border-1 rounded-full p-5">
+
+                      </span>
+                      <button 
+                      // onClick={""}
+                      className="p-2 text-sm text-left">
+                      Profile
+                    </button>
+
+                  </div>
+                 
+
+                <div className="relative">
+                  <span>
+                    <ChevronRight />
+                  </span>
+                </div>
+
+                </div>
+                
+                
+              </div>
+
               <button 
                 // onClick={""}
-                className="p-2 text-sm">
+                className="p-2 text-sm text-left border-b border-b-1 ">
                 Settings
               </button>
 
               <button 
                 // onClick={""}
-                className="p-2 text-sm">
+                className="p-2 text-sm text-left border-b border-b-1 ">
                 Support
               </button>
+
+
+              <button className="p-2 text-sm text-left">
+                <Signout />
+              </button>
+              
 
 
             </div>
