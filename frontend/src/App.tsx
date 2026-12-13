@@ -9,6 +9,7 @@ import { Settings } from './user/components/Settings'
 import { Overview } from './user/components/Overview'
 import { Task } from './user/components/Task'
 import { Support } from './user/components/Support'
+import { Profile } from './user/components/Profile'
 
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
       <Route path="/dashboard" element={<Dashboard />}>
         <Route path="/dashboard/settings" element={<Settings />} />
         <Route path="/dashboard/support" element={<Support />} />
+         <Route path="/dashboard/profile" element={<Profile />} />
         <Route path="/dashboard/overview" element={<Overview />} />
         <Route path="/dashboard/task" element={<Task />} />
       </Route>
