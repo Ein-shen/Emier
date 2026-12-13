@@ -3,6 +3,9 @@ import { ChevronDown } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
 import { ChevronRight } from "lucide-react"
 import { useNavigate } from "react-router-dom"
+import { Settings } from "lucide-react"
+import { Shield } from "lucide-react"
+import { LogOut } from "lucide-react"
 
 export const Navbar = () => {
   const navigate = useNavigate()
@@ -99,19 +102,29 @@ export const Navbar = () => {
 
               <button 
                 onClick={() => navigate("/dashboard/settings")}
-                className="p-2 text-sm text-left border-b border-b-1 ">
+                className="p-2 text-sm text-left border-b border-b-1 flex flex-row items-center gap-2">
+
+                <Settings />
                 Settings
+
+                
               </button>
 
               <button 
                 onClick={() => navigate("/dashboard/support")}
-                className="p-2 text-sm text-left border-b border-b-1 ">
+                className="p-2 text-sm text-left border-b border-b-1 flex flex-row items-center gap-2 ">
+
+               <Shield />
                 Support
+
+                
               </button>
 
 
-              <button className="p-2 text-sm text-left">
+              <button className="p-2 text-sm text-left flex flex-row items-center gap-2">
+                <LogOut />
                 <Signout />
+
               </button>
               
 
