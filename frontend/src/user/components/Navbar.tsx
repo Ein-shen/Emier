@@ -50,7 +50,12 @@ export const Navbar = () => {
         <h1 className="font-bold text-lg pl-12">Boomier</h1>
 
         {/* Account Dropdown */}
-        <div ref={menuRef} className="relative">
+        <div ref={menuRef} className="relative flex flex-row items-center gap-2">
+          <span 
+            onClick={() => navigate("/dashboard/profile")}
+            className="border border-1 rounded-full p-5">
+
+          </span>
           <button
             type="button"
             onClick={() => setShowAccount((prev) => !prev)}
