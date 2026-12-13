@@ -19,7 +19,7 @@ export const Signout = () => {
   return (
     <button
       onClick={handleSignOut}
-      className=' w-full    font-mono text-md transition-colors hover:opacity-80 flex items-center justify-between'
+      className=' '
     >
       Sign out
      
