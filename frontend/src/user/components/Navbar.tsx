@@ -47,7 +47,7 @@ export const Navbar = () => {
   return (
     <div className="w-full">
       <div className="h-16 flex items-center justify-between px-6 bg-green-300 border-b border-black">
-        <h1 className="font-bold text-lg pl-12">Boomier</h1>
+        <h1 className="font-bold text-lg pl-12">Emier</h1>
 
         {/* Account Dropdown */}
         <div ref={menuRef} className="relative flex flex-row items-center gap-2">
