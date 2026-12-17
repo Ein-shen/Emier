@@ -1,5 +1,9 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   ANIMATIONS
+======================================== */
 
 @keyframes fade-in {
   from {
@@ -19,28 +23,101 @@
   animation-fill-mode: both;
 }
 
-
-  .animation-delay-100 { animation-delay: 100ms; }
-  .animation-delay-200 { animation-delay: 200ms; }
-  .animation-delay-300 { animation-delay: 300ms; }
-  .animation-delay-400 { animation-delay: 400ms; }
-  .animation-delay-500 { animation-delay: 500ms; }
-  .animation-delay-600 { animation-delay: 600ms; }
-  .animation-delay-800 { animation-delay: 800ms; }
-  .animation-delay-900 { animation-delay: 900ms; }
-  .animation-delay-1000 { animation-delay: 1000ms; }
-
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+.animation-delay-400 { animation-delay: 400ms; }
+.animation-delay-500 { animation-delay: 500ms; }
+.animation-delay-600 { animation-delay: 600ms; }
+.animation-delay-800 { animation-delay: 800ms; }
+.animation-delay-900 { animation-delay: 900ms; }
+.animation-delay-1000 { animation-delay: 1000ms; }
 
 
-.theme-bg { background-color: var(--bg-color); }
-.theme-gradient { background-image: var(--bg-gradient); }
-.theme-card { background-color: var(--card-color); }
-.theme-text { color: var(--text-color); }
-.theme-muted { color: var(--muted-color); }
-.theme-border { border-color: rgb(var(--border-color) / 20%); }
-.theme-overlay { background-color: var(--overlay-color); }
+/* ========================================
+   VIOLET & WHITE THEME
+======================================== */
+
+:root {
+  /* Main backgrounds */
+  --bg-color: #F8FAFC;
+  --card-color: #FFFFFF;
+  --overlay-color: rgb(30 27 46 / 50%);
+
+  /* Brand colors */
+  --primary-color: #7C3AED;
+  --primary-hover: #5B21B6;
+  --accent-color: #F3E8FF;
+
+  /* Text colors */
+  --text-color: #1E1B2E;
+  --muted-color: #64748B;
+
+  /* Borders */
+  --border-color: 226 232 240;
+
+  /* Hover states */
+  --hover-color: #F3E8FF;
+  --hover-text-color: #5B21B6;
+
+  /* Optional gradient */
+  --bg-gradient: linear-gradient(
+    135deg,
+    #7C3AED,
+    #A78BFA
+  );
+}
+
+
+/* ========================================
+   REUSABLE THEME CLASSES
+======================================== */
+
+.theme-bg {
+  background-color: var(--bg-color);
+}
+
+.theme-gradient {
+  background-image: var(--bg-gradient);
+}
+
+.theme-card {
+  background-color: var(--card-color);
+}
+
+.theme-text {
+  color: var(--text-color);
+}
+
+.theme-muted {
+  color: var(--muted-color);
+}
+
+.theme-border {
+  border-color: rgb(var(--border-color) / 20%);
+}
+
+.theme-overlay {
+  background-color: var(--overlay-color);
+}
 
 .theme-hover:hover {
   background-color: var(--hover-color);
   color: var(--hover-text-color);
+}
+
+/* Primary buttons */
+.theme-primary {
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+}
+
+.theme-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Active navigation */
+.theme-active {
+  background-color: var(--accent-color);
+  color: var(--primary-hover);
 }
