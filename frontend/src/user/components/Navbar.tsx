@@ -53,10 +53,7 @@ export const Navbar = () => {
         lg:rounded-3xl
       "
     >
-      {/* Logo */}
-      <h1 className="min-w-0 truncate text-base font-bold sm:text-lg">
-        Emier
-      </h1>
+      
 
       {/* Account Menu */}
       <div ref={menuRef} className="relative flex shrink-0 items-center gap-1 sm:gap-2">
