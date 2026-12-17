@@ -54,18 +54,7 @@ export const Navbar = () => {
         theme-card
       "
     >
-      <form className="flex items-center gap-2">
-        <input
-        placeholder="Look for task"
-        className="border border-black-1 text-sm pl-2 rounded-md p-1.5"
-         />
-        <button className=" border border-black-1  text-sm    theme-hover rounded-md p-1.5">
-            Search
-        </button>
-
-      </form>
       
-
       {/* Account Menu */}
       <div ref={menuRef} className="relative flex shrink-0 items-center gap-1 sm:gap-2">
         <button
@@ -88,6 +77,9 @@ export const Navbar = () => {
             className={`transition-transform ${showAccount ? "rotate-180" : ""}`}
           />
         </button>
+
+
+        
 
         {showAccount && (
           <div
@@ -135,6 +127,19 @@ export const Navbar = () => {
           </div>
         )}
       </div>
+
+      <form className="flex items-center gap-2 relative flex shrink-0">
+          <input
+          placeholder="Look for task"
+          className="border border-black-1 text-sm pl-2 rounded-md p-1.5"
+          />
+          <button className=" border border-black-1  text-sm    theme-hover rounded-md p-1.5">
+              Search
+          </button>
+
+        </form>
     </header>
+
+    
   )
 }
