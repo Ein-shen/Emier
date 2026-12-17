@@ -8,6 +8,9 @@ import {
 } from 'lucide-react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { Signout } from '../Signout'
+import emierLogo from '../../assets/emier-logo.png'
+import emierIcon from '../../assets/emier-icon.png'
+
 
 const navItems = [
   { label: 'Overview', path: '/dashboard/overview', icon: LayoutDashboard },
@@ -55,21 +58,26 @@ export const Sidebar = () => {
       aria-label="Sidebar navigation"
       className="theme-card flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl px-2 py-3 sm:rounded-2xl lg:rounded-3xl lg:px-4 lg:py-5"
     >
-      <header className="flex justify-center">
-        <h1 className="theme-text truncate text-base font-bold sm:text-lg">
-          Emier
-        </h1>
+      <header className="flex shrink-0 justify-center">
+        <picture>
+          <source media="(min-width: 1024px)" srcSet={emierLogo} />
+          <img
+            src={emierIcon}
+            alt="Emier"
+            className="h-auto max-h-10 w-full object-contain lg:max-h-[clamp(3rem,12vh,6rem)]"
+          />
+        </picture>
       </header>
 
       {/* flexible gap below the title */}
-      <div className="max-h-16 min-h-2 flex-1" />
+      <div className="max-h-9 min-h-2 flex-1" />
 
       <div className="flex flex-col gap-[clamp(0.25rem,1vh,0.75rem)]">
         {navItems.map(renderItem)}
       </div>
 
       {/* flexible gap between the two groups */}
-      <div className="max-h-20 min-h-3 flex-1" />
+      <div className="max-h-54 min-h-3 flex-1" />
 
       <div className="flex flex-col gap-[clamp(0.25rem,1vh,0.75rem)]">
         {extra.map(renderItem)}
