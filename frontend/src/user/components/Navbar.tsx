@@ -51,8 +51,19 @@ export const Navbar = () => {
         rounded-xl bg-white px-3
         sm:rounded-2xl sm:px-5
         lg:rounded-3xl
+        theme-card
       "
     >
+      <form className="flex items-center gap-2">
+        <input
+        placeholder="Look for task"
+        className="border border-black-1 text-sm pl-2 rounded-md p-1.5"
+         />
+        <button className=" border border-black-1  text-sm    theme-hover rounded-md p-1.5">
+            Search
+        </button>
+
+      </form>
       
 
       {/* Account Menu */}
