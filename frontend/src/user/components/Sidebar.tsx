@@ -5,6 +5,9 @@ import {
   Shield,
   LogOut,
   User,
+  CircleCheck, 
+  TimerIcon
+  
 } from 'lucide-react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { Signout } from '../Signout'
@@ -15,6 +18,8 @@ import emierIcon from '../../assets/emier-icon.png'
 const navItems = [
   { label: 'Overview', path: '/dashboard/overview', icon: LayoutDashboard },
   { label: 'Task', path: '/dashboard/task', icon: CheckSquare },
+  { label: 'Completed', path: '/dashboard/completed', icon: CircleCheck },
+  { label: 'Pending', path: '/dashboard/pending', icon: TimerIcon },
 ]
 
 const extra = [
@@ -73,13 +78,21 @@ export const Sidebar = () => {
       <div className="max-h-9 min-h-2 flex-1" />
 
       <div className="flex flex-col gap-[clamp(0.25rem,1vh,0.75rem)]">
+        <span className="hidden px-5 text-sm font-semibold text-violet-600 lg:block">
+          Menu
+        </span>
         {navItems.map(renderItem)}
       </div>
 
       {/* flexible gap between the two groups */}
-      <div className="max-h-54 min-h-3 flex-1" />
+      <div className="max-h-62 min-h-3 flex-1" />
 
       <div className="flex flex-col gap-[clamp(0.25rem,1vh,0.75rem)]">
+        {/* divider on small screens only */}
+        <hr className="mx-2 border-gray-200 lg:hidden" />
+        <span className="hidden px-5 text-sm font-semibold text-violet-600 lg:block">
+          General
+        </span>
         {extra.map(renderItem)}
       </div>
 
