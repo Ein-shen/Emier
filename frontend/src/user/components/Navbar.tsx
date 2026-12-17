@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react"
 import { useNavigate, useLocation } from "react-router-dom"
-import { ChevronDown, ChevronRight, Settings, Shield, LogOut } from "lucide-react"
+import {  ChevronRight, Settings, Shield, LogOut } from "lucide-react"
 import { Signout } from "../Signout"
 
 export const Navbar = () => {
@@ -64,7 +64,7 @@ export const Navbar = () => {
           className="h-8 w-8 rounded-full border sm:h-10 sm:w-10"
         />
 
-        <button
+        {/* <button
           type="button"
           onClick={() => setShowAccount((prev) => !prev)}
           aria-haspopup="menu"
@@ -76,7 +76,7 @@ export const Navbar = () => {
             size={20}
             className={`transition-transform ${showAccount ? "rotate-180" : ""}`}
           />
-        </button>
+        </button> */}
 
 
         
