@@ -7,7 +7,7 @@ export const Pending = () => {
 
 
     const navigate = useNavigate()
-    
+
   return (
     <div className=""> 
 
@@ -22,7 +22,7 @@ export const Pending = () => {
 
         <header className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <h1 className="font-bold text-xl">
-            Settings
+            Pending Task
           </h1>
         </header>
 
