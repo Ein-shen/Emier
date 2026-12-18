@@ -36,12 +36,12 @@ function App() {
       <div
         role="status"
         aria-live="polite"
-        className="flex flex-col bg-gray-300 items-center justify-center gap-6 t h-screen"
+        className="flex flex-col theme-bg items-center justify-center gap-6 t h-screen"
       >
         <h1 className="font-bold italic theme-text text-xl sm:text-2xl md:text-3xl tracking-wide whitespace-nowrap">
-          <span className="text-[#A8D38D]">Emier</span>
+          <span className="text-[#A78BFA]">Emier</span>
         </h1>
-        <PulseLoader color="#A8D38D" size={12} margin={4} />
+        <PulseLoader color="#A78BFA" size={12} margin={4} />
       </div>
     )
   }
