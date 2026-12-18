@@ -1,25 +1,25 @@
+import { useState } from 'react'
 import {
   LayoutDashboard,
   CheckSquare,
+  CircleCheck,
+  Timer,
   Settings,
   Shield,
   LogOut,
   User,
-  CircleCheck, 
-  TimerIcon
-  
+  ChevronRight,
 } from 'lucide-react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { Signout } from '../Signout'
 import emierLogo from '../../assets/emier-logo.png'
 import emierIcon from '../../assets/emier-icon.png'
 
-
 const navItems = [
   { label: 'Overview', path: '/dashboard/overview', icon: LayoutDashboard },
   { label: 'Task', path: '/dashboard/task', icon: CheckSquare },
   { label: 'Completed', path: '/dashboard/completed', icon: CircleCheck },
-  { label: 'Pending', path: '/dashboard/pending', icon: TimerIcon },
+  { label: 'Pending', path: '/dashboard/pending', icon: Timer },
 ]
 
 const extra = [
@@ -31,82 +31,120 @@ const extra = [
 export const Sidebar = () => {
   const navigate = useNavigate()
   const location = useLocation()
+  const [open, setOpen] = useState(false)
 
-  const renderItem = ({ label, path, icon: Icon }: (typeof navItems)[number]) => {
-    const isActive =
-      location.pathname === path ||
-      location.pathname.startsWith(`${path}/`)
+  // fades and slides the text (always visible on desktop)
+  const textStyle = `
+    overflow-hidden whitespace-nowrap transition-all duration-300
+    lg:ml-3 lg:max-w-40 lg:opacity-100
+    ${open ? 'ml-3 max-w-40 opacity-100' : 'ml-0 max-w-0 opacity-0'}
+  `
 
-    return (
-      <button
-        key={label}
-        type="button"
-        onClick={() => navigate(path)}
-        aria-label={label}
-        aria-current={isActive ? 'page' : undefined}
-        title={label}
+  const renderItem = ({ label, path, icon: Icon }: (typeof navItems)[number]) => (
+    <button
+      key={label}
+      type="button"
+      title={label}
+      aria-label={label}
+      onClick={() => {
+        navigate(path)
+        setOpen(false)
+      }}
+      className={`
+        flex w-full items-center rounded-lg p-2.5 font-bold lg:px-5
+        ${location.pathname === path ? 'theme-active' : 'theme-text theme-hover'}
+      `}
+    >
+      <Icon className="h-5 w-5 shrink-0" />
+      <span className={textStyle}>{label}</span>
+    </button>
+  )
+
+  return (
+    <div className="relative h-full w-full">
+      {/* 50% black background */}
+      <div
+        onClick={() => setOpen(false)}
         className={`
-          flex w-full items-center justify-center gap-3
-          rounded-lg p-2.5 text-base font-bold transition-colors
-          lg:justify-start lg:px-5 lg:py-2
-          ${isActive ? 'theme-active' : 'theme-text theme-hover'}
+          fixed inset-0 bg-black/50 transition-opacity duration-300 lg:hidden
+          ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}
+        `}
+      />
+
+      {/* only the width changes when opening */}
+      <div
+        className={`
+          absolute inset-y-0 left-0 transition-[width] duration-300 ease-in-out lg:w-full
+          ${open ? 'w-64' : 'w-full'}
         `}
       >
-        <Icon className="h-5 w-5 shrink-0" />
-        <span className="hidden lg:inline">{label}</span>
-      </button>
-    )
-  }
-
-    return (
-    <aside
-      aria-label="Sidebar navigation"
-      className="theme-card flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl px-2 py-3 sm:rounded-2xl lg:rounded-3xl lg:px-4 lg:py-5"
-    >
-      <header className="flex shrink-0 justify-center">
-        <picture>
-          <source media="(min-width: 1024px)" srcSet={emierLogo} />
-          <img
-            src={emierIcon}
-            alt="Emier"
-            className="h-auto max-h-10 w-full object-contain lg:max-h-[clamp(3rem,12vh,6rem)]"
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          className="theme-primary absolute top-1/2 -right-3 z-10 rounded-full p-1 lg:hidden"
+        >
+          <ChevronRight
+            size={16}
+            className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
           />
-        </picture>
-      </header>
+        </button>
 
-      {/* flexible gap below the title */}
-      <div className="max-h-9 min-h-2 flex-1" />
+        <aside
+          className={`
+            theme-card flex h-full flex-col overflow-hidden rounded-2xl px-2 pb-4
+            transition-[padding] duration-300 lg:rounded-3xl lg:px-4 lg:pt-4
+            ${open ? 'pt-4' : 'pt-0'}
+          `}
+        >
+          {/* logo */}
+          <div
+            className={`
+              relative shrink-0 transition-[height] duration-300 lg:h-24
+              ${open ? 'h-24' : 'h-16'}
+            `}
+          >
+            <img
+              src={emierIcon}
+              alt=""
+              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 lg:hidden ${open ? 'opacity-0' : 'opacity-100'}`}
+            />
+            <img
+              src={emierLogo}
+              alt="Emier"
+              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 lg:opacity-100 ${open ? 'opacity-100' : 'opacity-0'}`}
+            />
+          </div>
 
-      <div className="flex flex-col gap-[clamp(0.25rem,1vh,0.75rem)]">
-        <span className="hidden px-5 text-sm font-semibold text-violet-600 lg:block">
-          Menu
-        </span>
-        {navItems.map(renderItem)}
+          {/* top menu */}
+          <div className="mt-6 flex flex-col gap-1">
+            <span className={`overflow-hidden px-2.5 text-sm font-semibold whitespace-nowrap text-violet-600 transition-opacity duration-300 lg:px-5 lg:opacity-100 ${open ? 'opacity-100' : 'opacity-0'}`}>
+              Menu
+            </span>
+            {navItems.map(renderItem)}
+          </div>
+
+          {/* bottom menu */}
+          <div className="mt-auto flex flex-col gap-1">
+            <span className={`overflow-hidden px-2.5 text-sm font-semibold whitespace-nowrap text-violet-600 transition-opacity duration-300 lg:px-5 lg:opacity-100 ${open ? 'opacity-100' : 'opacity-0'}`}>
+              General
+            </span>
+            {extra.map(renderItem)}
+
+            {/* space above Logout */}
+            <div className="pt-[clamp(0.75rem,5vh,2.5rem)]">
+              <Signout
+                title="Logout"
+                aria-label="Logout"
+                className="theme-text theme-hover flex w-full items-center rounded-lg p-2.5 font-bold lg:px-5"
+              >
+                <LogOut className="h-5 w-5 shrink-0" />
+                <span className={textStyle}>Logout</span>
+              </Signout>
+            </div>
+          </div>
+        </aside>
       </div>
-
-      {/* flexible gap between the two groups */}
-      <div className="max-h-62 min-h-3 flex-1" />
-
-      <div className="flex flex-col gap-[clamp(0.25rem,1vh,0.75rem)]">
-        {/* divider on small screens only */}
-        <hr className="mx-2 border-gray-200 lg:hidden" />
-        <span className="hidden px-5 text-sm font-semibold text-violet-600 lg:block">
-          General
-        </span>
-        {extra.map(renderItem)}
-      </div>
-
-      {/* flexible gap above Logout */}
-      <div className="max-h-10 min-h-2 flex-1" />
-
-      <Signout
-        aria-label="Logout"
-        title="Logout"
-        className="theme-text theme-hover flex w-full items-center justify-center gap-3 rounded-lg p-2.5 text-base font-bold transition-colors lg:justify-start lg:px-5 lg:py-2"
-      >
-        <LogOut className="h-5 w-5 shrink-0" />
-        <span className="hidden lg:inline">Logout</span>
-      </Signout>
-    </aside>
+    </div>
   )
 }
