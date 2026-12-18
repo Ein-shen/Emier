@@ -8,7 +8,7 @@ export const Completed = () => {
     const navigate = useNavigate()
 
 
-    
+
   return (
     <div className=""> 
 
@@ -23,7 +23,7 @@ export const Completed = () => {
 
         <header className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <h1 className="font-bold text-xl">
-            Settings
+            Completed Task
           </h1>
         </header>
 
