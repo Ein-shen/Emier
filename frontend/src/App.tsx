@@ -15,6 +15,9 @@ import { Overview } from './user/components/Overview'
 import { Task } from './user/components/Task'
 import { Support } from './user/components/Support'
 import { Profile } from './user/components/Profile'
+import { Pending } from './user/components/Pending'
+import { Completed } from './user/components/Completed'
+
 
 function App() {
   const [user, setUser] = useState<User | null>(null)
@@ -59,6 +62,8 @@ function App() {
         <Route path="profile" element={<Profile />} />
         <Route path="settings" element={<Settings />} />
         <Route path="support" element={<Support />} />
+        <Route path="pending" element={<Pending />} />
+        <Route path="completed" element={<Completed />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
