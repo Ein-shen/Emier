@@ -16,7 +16,7 @@ export const Dashboard = () => {
     >
       {/* Left Sidebar */}
       <div className="row-span-2">
-        <div className="sticky top-2 h-[calc(100vh-1rem)] sm:top-4 sm:h-[calc(100vh-2rem)] lg:top-5 lg:h-[calc(100vh-2.5rem)]">
+        <div className="sticky top-2 z-50 h-[calc(100vh-1rem)] sm:top-4 sm:h-[calc(100vh-2rem)] lg:top-5 lg:h-[calc(100vh-2.5rem)]">
           <Sidebar />
         </div>
       </div>
