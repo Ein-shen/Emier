@@ -77,7 +77,7 @@ export const Login = () => {
 
           <button
             type="submit"
-            className="theme-primary theme-hover py-2 rounded-lg text-white text-sm sm:text-base"
+            className="theme-primary   py-2 rounded-lg text-white text-sm sm:text-base"
           >
             Login
           </button>
