@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { createUserWithEmailAndPassword, signInWithPopup } from "firebase/auth"
 import { auth, googleProvider } from "../Firebase"
+import emierLogo from "../assets/emier-logo.png"
 
 export const Signup = () => {
   const [password, setPassword] = useState<string>('')
@@ -11,44 +12,46 @@ export const Signup = () => {
   const [loading, setLoading] = useState<boolean>(false)
   const navigate = useNavigate()
 
- const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault()
-  setError(null)
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setError(null)
 
-  if (password !== confirmPassword) {
-    setError('Passwords do not match')
-    return
-  }
+    if (password !== confirmPassword) {
+      setError('Passwords do not match')
+      return
+    }
 
-  setLoading(true)
-  try {
-    await createUserWithEmailAndPassword(auth, email, password)
-    navigate('/dashboard')
-  } catch (err) {
-    setError(err instanceof Error ? err.message : 'Something went wrong')
-  } finally {
-    setLoading(false)
+    setLoading(true)
+    try {
+      await createUserWithEmailAndPassword(auth, email, password)
+      navigate('/dashboard')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong')
+    } finally {
+      setLoading(false)
+    }
   }
-}
 
   const handleGoogle = async () => {
     setError('')
     try {
       await signInWithPopup(auth, googleProvider)
       navigate('/dashboard')
-
     } catch (err: any) {
       setError(err.message)
     }
   }
 
   return (
-    <div className="relative bg-gray-300 min-h-screen flex items-center justify-center overflow-y-auto py-8 px-4">
-      <div className="relative z-10 bg-white  backdrop-blur-md p-6 sm:p-8 rounded-xl shadow-2xl w-full max-w-md">
-        <div className="flex flex-col items-center gap-1 mb-4 sm:mb-6">
-          <p className="font-bold flex flex-row items-center gap-2 text-sm sm:text-base">
-            Welcome to reservar system
-          </p>
+    <div className="relative theme-active min-h-screen flex items-center justify-center overflow-y-auto py-8 px-4">
+      <div className="relative z-10 bg-white backdrop-blur-md p-6 sm:p-8 rounded-xl shadow-2xl w-full max-w-md">
+        <div className="flex flex-col items-center gap-2 mb-4 sm:mb-6">
+          <img
+            src={emierLogo}
+            alt="Emier Logo"
+            className="h-12 sm:h-14 w-auto object-contain"
+          />
+           
         </div>
 
         <h1 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-center">
@@ -90,7 +93,7 @@ export const Signup = () => {
           <button
             type="submit"
             disabled={loading}
-            className="bg-blue-500 hover:bg-blue-600 py-2 rounded-lg text-white text-sm sm:text-base"
+            className="theme-primary theme-hover py-2 rounded-lg text-white text-sm sm:text-base"
           >
             {loading ? 'Signing up...' : 'Signup'}
           </button>
