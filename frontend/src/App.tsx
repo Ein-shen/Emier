@@ -4,6 +4,8 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import { onAuthStateChanged, type User } from 'firebase/auth'
 import { PulseLoader } from 'react-spinners'
 
+import emierLogo from "./assets/emier-logo.png"
+
 import { auth } from './Firebase'
 
 import { Home } from './Landing_page/Home'
@@ -31,20 +33,20 @@ function App() {
     return unsubscribe
   }, [])
 
-  if (loading) {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="flex flex-col theme-bg items-center justify-center gap-6 t h-screen"
-      >
-        <h1 className="font-bold italic theme-text text-xl sm:text-2xl md:text-3xl tracking-wide whitespace-nowrap">
-          <span className="text-[#A78BFA]">Emier</span>
-        </h1>
-        <PulseLoader color="#A78BFA" size={12} margin={4} />
-      </div>
-    )
-  }
+if (loading) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-screen flex-col items-center justify-center gap-4 theme-bg"
+    >
+      <img src={emierLogo} alt="" className="h-20 w-20 object-contain sm:h-24 sm:w-24" />
+      <PulseLoader color="#A78BFA" size={10} margin={4} />
+      <span className="sr-only">Loading Emier</span>
+    </div>
+  )
+}
+
 
   return (
     <Routes>
