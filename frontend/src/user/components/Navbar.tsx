@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react"
 import { useNavigate, useLocation } from "react-router-dom"
 import {  ChevronRight, Settings, Shield, LogOut } from "lucide-react"
 import { Signout } from "../Signout"
-
+import { Search } from "lucide-react"
 export const Navbar = () => {
   const navigate = useNavigate()
   const location = useLocation()
@@ -133,7 +133,8 @@ export const Navbar = () => {
           placeholder="Look for task"
           className="border border-black-1 text-sm pl-2 rounded-md p-1.5"
           />
-          <button className=" border border-black-1  text-sm    theme-hover rounded-md p-1.5">
+          <button className="  theme-primary  text-sm font-bold   flex flex-row items-center gap-1 rounded-md p-2">
+          <Search size={14}/>
               Search
           </button>
 
