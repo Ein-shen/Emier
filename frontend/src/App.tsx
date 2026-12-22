@@ -19,6 +19,11 @@ import { Support } from './user/components/Support'
 import { Profile } from './user/components/Profile'
 import { Pending } from './user/components/Pending'
 import { Completed } from './user/components/Completed'
+import { All } from './user/Task_components/All'
+import { Delegated } from './user/Task_components/Delegated'
+import { Overdue } from './user/Task_components/Overdue'
+import { Today } from './user/Task_components/Today'
+import { Upcoming } from './user/Task_components/Upcoming'
 
 
 function App() {
@@ -66,6 +71,11 @@ if (loading) {
         <Route path="support" element={<Support />} />
         <Route path="pending" element={<Pending />} />
         <Route path="completed" element={<Completed />} />
+        <Route path="all" element={<All />} />
+        <Route path="today" element={<Today />} />
+        <Route path="overdue" element={<Overdue />} />
+        <Route path="delegated" element={<Delegated />} />
+        <Route path="upcoming" element={<Upcoming />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
