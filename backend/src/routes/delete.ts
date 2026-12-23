@@ -1,14 +1,11 @@
-
 import express from "express";
-import { db } from "../../firebase";
+import { pool } from "../../db";
 
 const router = express.Router();
 
-// DELETE a todo using its ID
 router.delete("/api/todos/:id", async (req, res) => {
   try {
-    await db.collection("todos").doc(req.params.id).delete();
-
+    await pool.query("DELETE FROM todos WHERE id = $1", [req.params.id]);
     res.status(204).end();
   } catch (err) {
     console.error(err);
