@@ -52,7 +52,10 @@ export const Sidebar = () => {
       }}
       className={`
         flex w-full items-center rounded-lg p-2.5 font-bold lg:px-5
-        ${location.pathname === path ? 'theme-active' : 'theme-text theme-hover'}
+        ${(
+          location.pathname === path ||
+          (path === '/dashboard/task' && location.pathname.startsWith('/dashboard/task/'))
+        ) ? 'theme-active' : 'theme-text theme-hover'}
       `}
     >
       <Icon className="h-5 w-5 shrink-0" />
