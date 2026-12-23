@@ -1,22 +1,11 @@
 import express from "express";
-import cors from "cors";
 import bcrypt from "bcrypt";
 import { pool } from "../../db";
-import { db } from "../../firebase";
 
 const router = express.Router();
 
-const app = express();
-
-app.use(cors());
-app.use(express.json());
-
-
-// --------------------
 // Signup
-// --------------------
-
-app.post("/api/auth/signup", async (req, res) => {
+router.post("/api/auth/signup", async (req, res) => {
   const { username, email, password } = req.body;
   if (!username || !email || !password) {
     res.status(400).json({ error: "All fields are required" });
@@ -39,11 +28,8 @@ app.post("/api/auth/signup", async (req, res) => {
   }
 });
 
-
-// --------------------
-// Login 
-// --------------------
-app.post("/api/auth/login", async (req, res) => {
+// Login
+router.post("/api/auth/login", async (req, res) => {
   const { email, password } = req.body;
   try {
     const { rows } = await pool.query("SELECT * FROM users WHERE email = $1", [email]);
