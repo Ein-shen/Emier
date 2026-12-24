@@ -152,13 +152,13 @@ export const Task = () => {
                 />
               </label>
 
-              <label className="border-1 theme-border-1 p-2 rounded-md block space-y-2 text-sm font-semibold text-gray-700">
+              <label className="border cursor-pointer border-gray-200  p-2 rounded-md block space-y-2 text-sm font-semibold text-gray-700">
                 Select a file.
                 <input
                   name="pdf"
                   type="file"
                   accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                  className="block w-full text-sm"
+                  className="block w-full text-sm cursor-pointer"
                 />
               </label>
 
