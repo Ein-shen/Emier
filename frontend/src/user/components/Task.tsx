@@ -12,7 +12,7 @@ const filters = [
 
 const inputClass =
   'w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100'
-const labelClass = 'block space-y-2 text-sm font-semibold text-gray-700'
+const labelClass = 'block space-y-2 text-sm font-semibold text-gray-700  '
 
 export const Task = () => {
   const navigate = useNavigate()
@@ -110,13 +110,15 @@ export const Task = () => {
                 <textarea name="description" rows={3} placeholder="Describe your task..." className={inputClass} />
               </label>
 
+             <div className="space-y-2">
+              <label className="block text-sm font-semibold text-gray-700">Urgency</label>
               <div className="grid grid-cols-3 gap-3">
                 {['High', 'Medium', 'Low'].map((item) => (
                   <button
                     key={item}
                     type="button"
                     onClick={() => setPriority(item)}
-                    className={`rounded-lg border px-3 py-2.5 text-sm font-semibold ${
+                    className={`flex items-center justify-center rounded-lg border px-3 py-2.5 text-sm font-semibold ${
                       priority === item
                         ? 'border-violet-500 bg-violet-50 text-violet-700'
                         : 'border-gray-200 text-gray-500'
@@ -126,6 +128,7 @@ export const Task = () => {
                   </button>
                 ))}
               </div>
+            </div>
 
               <label className={labelClass}>
                 <span className="flex items-center gap-2">
@@ -149,8 +152,8 @@ export const Task = () => {
                 />
               </label>
 
-              <label className={labelClass}>
-                PDF or Word Document
+              <label className="border-1 theme-border-1 p-2 rounded-md block space-y-2 text-sm font-semibold text-gray-700">
+                Select a file.
                 <input
                   name="pdf"
                   type="file"
