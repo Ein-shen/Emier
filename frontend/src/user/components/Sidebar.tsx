@@ -120,7 +120,7 @@ export const Sidebar = () => {
           </div>
 
           {/* top menu */}
-          <div className="mt-6 flex flex-col gap-1">
+          <div className="mt-15 flex flex-col gap-1">
             <span className={`overflow-hidden px-2.5 text-sm font-semibold whitespace-nowrap text-violet-600 transition-opacity duration-300 lg:px-5 lg:opacity-100 ${open ? 'opacity-100' : 'opacity-0'}`}>
               Menu
             </span>
