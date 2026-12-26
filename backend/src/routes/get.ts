@@ -33,7 +33,9 @@ router.get("/api/users", async (_req, res) => {
   }
 });
 
-
+//
+//Getting the todo of the current day and time deadline
+//
 router.get("/api/todos/today", async (_req, res) => {
   try{
     const { rows } = await pool.query(`
@@ -47,6 +49,27 @@ router.get("/api/todos/today", async (_req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Server error"});
+  }
+});
+
+
+//
+// Getting todos with overdue deadlines
+//
+router.get("/api/todos/overdue", async (_req, res) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT *
+      FROM todos
+      WHERE deadline < CURRENT_TIMESTAMP
+        AND done = false
+      ORDER BY deadline ASC
+    `);
+
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
   }
 });
 
