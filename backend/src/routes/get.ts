@@ -93,4 +93,23 @@ router.get("/api/todos/upcoming", async (_req, res) => {
   }
 });
 
+//
+// Getting the completed todos
+//
+router.get("/api/todos/completed", async (_req, res) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT *
+      FROM todos
+      WHERE done = true
+      ORDER BY deadline DESC
+    `);
+
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
 export default router;
