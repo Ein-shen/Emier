@@ -3,9 +3,9 @@ import nodemailer from "nodemailer";
 const DAY = 24 * 60 * 60 * 1000;
 
 const URGENCY_INFO: Record<string, { color: string; message: string }> = {
-  High: { color: "#dc2626", message: "Needs to be done immediately." },
-  Medium: { color: "#ca8a04", message: "Needs to be done soon." },
-  Low: { color: "#16a34a", message: "No rush, complete when you can." },
+  High: { color: "#dc2626", message: " " },
+  Medium: { color: "#ca8a04", message: " " },
+  Low: { color: "#16a34a", message: "" },
 };
 
 function getDeadlineBadge(deadline: string | Date) {
@@ -56,7 +56,7 @@ export async function sendTaskEmail(
     to: task.email,
     cc: cc.length > 0 ? cc : undefined,
     subject: titleText,
-    text: `${titleText} (${badge.label})\n\nUrgency: ${priority}: ${urgency.message}\nDescription: ${description}\nDeadline: ${due}`,
+    text: `${titleText} (${badge.label})\n\nUrgency: ${priority} ${urgency.message}\nDescription: ${description}\nDeadline: ${due}`,
     html: `
       <div style="font-family: Arial, sans-serif; line-height: 1.5; color: #111827;">
         <h2 style="font-size: 20px; margin: 0 0 12px 0; color: ${titleColor};">
