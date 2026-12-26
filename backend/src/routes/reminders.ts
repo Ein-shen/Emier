@@ -29,7 +29,7 @@ export function startReminders() {
           console.log(`Sending YELLOW (2 days) reminder for task #${task.id}: ${task.text}`);
           await sendTaskEmail(task, subject, {
             color: "#ca8a04",
-            subtitle: `${task.text} is about to reach its deadline (in 2 days).`,
+            subtitle: `${task.text} .`,
           });
           await pool.query(
             "UPDATE todos SET reminded2d = true, reminded3d = true WHERE id = $1",
@@ -39,7 +39,7 @@ export function startReminders() {
           console.log(`Sending GREEN (3 days) reminder for task #${task.id}: ${task.text}`);
           await sendTaskEmail(task, subject, {
             color: "#16a34a",
-            subtitle: `${task.text} is about to reach its deadline (in 3 days).`,
+            subtitle: `${task.text} .`,
           });
           await pool.query(
             "UPDATE todos SET reminded3d = true WHERE id = $1",
