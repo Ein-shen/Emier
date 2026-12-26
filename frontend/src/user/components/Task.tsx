@@ -113,15 +113,23 @@ export const Task = () => {
              <div className="space-y-2">
               <label className="block text-sm font-semibold text-gray-700">Urgency</label>
               <div className="grid grid-cols-3 gap-3">
-                {['High', 'Medium', 'Low'].map((item) => (
+                {["High", "Medium", "Low"].map((item) => (
                   <button
                     key={item}
                     type="button"
                     onClick={() => setPriority(item)}
-                    className={`flex items-center justify-center rounded-lg border px-3 py-2.5 text-sm font-semibold ${
+                    className={`flex items-center justify-center rounded-lg border px-3 py-2.5 text-sm font-semibold transition-colors ${
                       priority === item
-                        ? 'border-violet-500 bg-violet-50 text-violet-700'
-                        : 'border-gray-200 text-gray-500'
+                        ? item === "High"
+                          ? "border-red-500 bg-red-50 text-red-700"
+                          : item === "Medium"
+                          ? "border-yellow-500 bg-yellow-50 text-yellow-700"
+                          : "border-green-500 bg-green-50 text-green-700"
+                        : item === "High"
+                        ? "border-red-200 text-red-600"
+                        : item === "Medium"
+                        ? "border-yellow-200 text-yellow-600"
+                        : "border-green-200 text-green-600"
                     }`}
                   >
                     {item}
