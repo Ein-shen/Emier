@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import api from "../../Api";
 
@@ -7,9 +8,7 @@ export const All = () => {
   const fetchAllTask = async () => {
     try {
       const response = await api.get("/todos");
-
       setTasks(response);
-
     } catch (error) {
       console.error("Failed to get tasks:", error);
     }
@@ -19,6 +18,19 @@ export const All = () => {
     fetchAllTask();
   }, []);
 
+  // Convert UTC deadline to Philippine Time
+  const formatDeadline = (deadline: string) => {
+    return new Date(deadline).toLocaleString("en-PH", {
+      timeZone: "Asia/Manila",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    });
+  };
+
   return (
     <div className="space-y-6">
       <div>
@@ -27,27 +39,61 @@ export const All = () => {
         </header>
       </div>
 
-     <div>
-      <table className="w-full border-separate border-spacing-y-3">
-        <thead>
-          <tr>
-            <th className="px-4 py-3 text-left">Task</th>
-            <th className="px-4 py-3 text-left">Status</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {tasks.map((task) => (
-            <tr key={task.id} className="bg-white">
-              <td className="px-4 py-4">{task.text}</td>
-              <td className="px-4 py-4">
-                {task.done ? "Completed" : "Pending"}
-              </td>
+      <div>
+        <table className="w-full border-separate border-spacing-x-0 border-spacing-y-1">
+          <thead>
+            <tr>
+              <th className="px-4 py-3 text-left border-b border-gray-300">
+                Task
+              </th>
+              <th className="px-4 py-3 text-left border-b border-gray-300">
+                Deadline
+              </th>
+              <th className="px-4 py-3 text-left border-b border-gray-300">
+                Status
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+
+          <tbody>
+            {tasks.map((task) => (
+              <tr key={task.id} className="bg-white">
+                <td className="px-4 py-4">
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`w-2.5 h-2.5 rounded-full ${
+                        task.priority === "High"
+                          ? "bg-red-600"
+                          : task.priority === "Medium"
+                          ? "bg-yellow-500"
+                          : task.priority === "Low"
+                          ? "bg-green-500"
+                          : "bg-gray-400"
+                      }`}
+                    />
+
+                    <span>{task.text}</span>
+                  </div>
+                </td>
+
+                <td className="px-4 py-4">
+                  {formatDeadline(task.deadline)}
+                </td>
+
+                <td className="px-4 py-4">
+                  {task.done ? "Completed" : "Pending"}
+                </td>
+
+                <td>
+                  <button className="">
+
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };
