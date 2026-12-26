@@ -10,7 +10,13 @@ import deleteRouter from "./src/routes/delete";
 import { startReminders } from "./src/routes/reminders";
 
 const app = express();
-app.use(cors());
+
+//this cors connect to the frontend api.tsx  for the calling
+app.use(cors({
+  origin: "http://localhost:5173",
+  credentials: true,
+}));
+
 app.use(express.json());
 app.use(authRouter, getRouter, postRouter, putRouter, deleteRouter);
 
