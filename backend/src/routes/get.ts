@@ -4,6 +4,10 @@ import { error } from "node:console";
 
 const router = express.Router();
 
+
+//
+//Getting all the users todos
+//
 router.get("/api/todos", async (_req, res) => {
   try {
     const { rows } = await pool.query("SELECT * FROM todos ORDER BY id");
@@ -14,7 +18,9 @@ router.get("/api/todos", async (_req, res) => {
   }
 });
 
-
+//
+// Getting the users information
+//
 router.get("/api/users", async (_req, res) => {
   try {
     const { rows } = await pool.query(
@@ -24,6 +30,23 @@ router.get("/api/users", async (_req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Server Error" });
+  }
+});
+
+
+router.get("/api/todos/today", async (_req, res) => {
+  try{
+    const { rows } = await pool.query(`
+      SELECT * FROM todos
+      WHERE deadline >= CURRENT_DATE
+        AND deadline < CURRENT_DATE + INTERVAL '1 day'
+      ORDER BY deadline ASC
+      `);
+      res.json(rows);
+
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Server error"});
   }
 });
 
