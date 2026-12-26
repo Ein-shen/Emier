@@ -73,4 +73,24 @@ router.get("/api/todos/overdue", async (_req, res) => {
   }
 });
 
+//
+// Getting upcoming tasks in the todos
+//
+router.get("/api/todos/upcoming", async (_req, res) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT *
+      FROM todos
+      WHERE deadline >= CURRENT_DATE + INTERVAL '1 day'
+        AND done = false
+      ORDER BY deadline ASC
+    `);
+
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
 export default router;
