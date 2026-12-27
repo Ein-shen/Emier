@@ -1,36 +1,96 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth'
-import { auth, googleProvider } from '../Firebase'
-import emierLogo from '../assets/emier-logo.png'
+
+import { useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  signInWithEmailAndPassword,
+  signInWithPopup,
+} from "firebase/auth";
+
+import { auth, googleProvider } from "../Firebase";
+import { API_URL } from "../Api";
+import emierLogo from "../assets/emier-logo.png";
 
 export const Login = () => {
+  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const [password, setPassword] = useState<string>('')
-  const [email, setEmail] = useState<string>('')
-  const [error, setError] = useState<string>('')
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setError('')
-    try {
-      await signInWithEmailAndPassword(auth, email, password)
-      navigate('/dashboard')
-    } catch (err: any) {
-      setError(err.message)
+  // Send Firebase ID token to backend and retrieve PostgreSQL user
+  const saveUserToDatabase = async (user: { getIdToken: () => Promise<string> }) => {
+    const idToken = await user.getIdToken();
+
+    const response = await fetch(`${API_URL}/api/auth/google`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ idToken }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Failed to retrieve user from PostgreSQL");
     }
-  }
 
+    return data;
+  };
+
+  // Login using email and password
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      // Authenticate user with Firebase
+      const result = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      // Save or retrieve user from PostgreSQL
+      const postgresUser = await saveUserToDatabase(result.user);
+
+      console.log("Logged in user:", postgresUser);
+
+      navigate("/dashboard");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Login failed"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Login using Google
   const handleGoogle = async () => {
-    setError('')
+    setError("");
+    setLoading(true);
+
     try {
-      await signInWithPopup(auth, googleProvider)
-      navigate('/dashboard')
-    } catch (err: any) {
-      setError(err.message)
+      // Authenticate using Google
+      const result = await signInWithPopup(auth, googleProvider);
+
+      // Save or retrieve user from PostgreSQL
+      const postgresUser = await saveUserToDatabase(result.user);
+
+      console.log("Google login user:", postgresUser);
+
+      navigate("/dashboard");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Google login failed"
+      );
+    } finally {
+      setLoading(false);
     }
-  }
+  };
 
   return (
     <div className="relative min-h-screen theme-active flex items-center justify-center overflow-y-auto py-8 px-4">
@@ -43,7 +103,6 @@ export const Login = () => {
             alt="Emier Logo"
             className="h-12 sm:h-14 w-auto object-contain"
           />
-           
         </div>
 
         <h1 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-center">
@@ -73,13 +132,18 @@ export const Login = () => {
             className="border bg-transparent rounded-lg px-4 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
 
-          {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+          {error && (
+            <p className="text-red-500 text-sm text-center" role="alert">
+              {error}
+            </p>
+          )}
 
           <button
             type="submit"
-            className="theme-primary   py-2 rounded-lg text-white text-sm sm:text-base"
+            disabled={loading}
+            className="theme-primary py-2 rounded-lg text-white text-sm sm:text-base disabled:opacity-50"
           >
-            Login
+            {loading ? "Logging in..." : "Login"}
           </button>
 
         </form>
@@ -93,18 +157,19 @@ export const Login = () => {
         <button
           type="button"
           onClick={handleGoogle}
-          className="w-full border hover:bg-white/20 py-2 rounded-lg flex items-center justify-center gap-2 text-sm sm:text-base"
+          disabled={loading}
+          className="w-full border hover:bg-white/20 py-2 rounded-lg flex items-center justify-center gap-2 text-sm sm:text-base disabled:opacity-50"
         >
           <img
             src="https://www.google.com/favicon.ico"
             className="w-4 h-4 sm:w-5 sm:h-5"
             alt="Google"
           />
-          Continue with Google
+          {loading ? "Please wait..." : "Continue with Google"}
         </button>
 
         <p className="text-center text-xs sm:text-sm mt-4">
-          Don't have an account?{' '}
+          Don't have an account?{" "}
           <Link to="/signup" className="text-blue-500 hover:underline">
             Sign up
           </Link>
@@ -112,5 +177,5 @@ export const Login = () => {
 
       </div>
     </div>
-  )
-}
+  );
+};
