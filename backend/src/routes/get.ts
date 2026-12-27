@@ -132,4 +132,8 @@ router.get("/api/todos/completed", async (_req, res) => {
   }
 });
 
+//
+//Getting the delegated
+//
+
 export default router;

@@ -93,7 +93,7 @@ export const Task = () => {
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4">
           <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-xl font-bold text-gray-900">Create New Task</h2>
+              <h2 className="text-xl font-bold text-gray-900">Create Task</h2>
               <button type="button" onClick={closeModal} className="rounded-lg p-2 text-gray-500">
                 <X size={20} />
               </button>
