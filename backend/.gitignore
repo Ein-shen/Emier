@@ -8,3 +8,5 @@ Firebase.tsx
 **/Firebase.tsx
 firebaseAdmin.ts
 **/firebaseAdmin.ts
+
+config/firebase-service-account.json
