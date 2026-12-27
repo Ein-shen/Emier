@@ -34,7 +34,7 @@ export const Completed = () => {
   return (
     <div className="space-y-6">
       <div>
-        <header className="font-bold text-md">
+        <header className="font-bold text-xl">
           Completed Task
         </header>
       </div>
