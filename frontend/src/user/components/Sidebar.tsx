@@ -16,7 +16,7 @@ import emierLogo from '../../assets/emier-logo.png'
 import emierIcon from '../../assets/emier-icon.png'
 
 const navItems = [
-  { label: 'Overview', path: '/dashboard/overview', icon: LayoutDashboard },
+  { label: 'Dashboard', path: '/dashboard/overview', icon: LayoutDashboard },
   { label: 'Task', path: '/dashboard/task', icon: CheckSquare },
   { label: 'Completed', path: '/dashboard/completed', icon: CircleCheck },
   { label: 'Pending', path: '/dashboard/pending', icon: Timer },
