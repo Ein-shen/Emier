@@ -1,6 +1,7 @@
 import express from "express";
 import { pool } from "../../db";
 import { error } from "node:console";
+import { requireAuth } from "../../middleware/requireAuth";
 
 const router = express.Router();
 
@@ -8,9 +9,13 @@ const router = express.Router();
 //
 //Getting all the users todos
 //
-router.get("/api/todos", async (_req, res) => {
+router.get("/api/todos", requireAuth, async (req, res) => {
   try {
-    const { rows } = await pool.query("SELECT * FROM todos ORDER BY id");
+    const { rows } = await pool.query(
+      "SELECT * FROM todos WHERE user_id = $1 ORDER BY id",
+      [req.userId]
+    );
+
     res.json(rows);
   } catch (err) {
     console.error(err);
@@ -18,20 +23,22 @@ router.get("/api/todos", async (_req, res) => {
   }
 });
 
-//
-// Getting the users information
-//
-router.get("/api/users", async (_req, res) => {
+
+// Get logged-in user
+router.get("/api/users", requireAuth, async (req, res) => {
   try {
     const { rows } = await pool.query(
-      "SELECT id, username, email FROM users WHERE id = 1"
+      "SELECT id, username, email FROM users WHERE id = $1",
+      [req.userId]
     );
-    res.json(rows);
+
+    res.json(rows[0] || null);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Server Error" });
   }
 });
+
 
 //
 //Getting the todo of the current day and time deadline
