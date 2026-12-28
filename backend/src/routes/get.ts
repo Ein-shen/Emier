@@ -43,19 +43,19 @@ router.get("/api/users", requireAuth, async (req, res) => {
 //
 //Getting the todo of the current day and time deadline
 //
-router.get("/api/todos/today", async (_req, res) => {
+router.get("/api/todos/today", requireAuth, async (req, res) => {
   try{
     const { rows } = await pool.query(`
       SELECT * FROM todos
       WHERE deadline >= CURRENT_DATE
         AND deadline < CURRENT_DATE + INTERVAL '1 day'
       ORDER BY deadline ASC
-      `);
+      `,[req.userId]);
       res.json(rows);
 
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Server error"});
+    res.status(500).json({ error: "Server error getting today task"});
   }
 });
 
