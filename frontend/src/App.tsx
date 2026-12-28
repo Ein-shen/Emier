@@ -72,10 +72,8 @@ function App() {
         element={user ? <Navigate to="/dashboard" replace /> : <Login />}
       />
 
-      <Route
-        path="/signup"
-        element={user ? <Navigate to="/dashboard" replace /> : <Signup />}
-      />
+      {/* Signup is accessible even when a Firebase session exists */}
+      <Route path="/signup" element={<Signup />} />
 
       {/* Dashboard */}
       <Route
