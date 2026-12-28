@@ -3,20 +3,28 @@ import { useEffect, useState } from "react";
 import api from "../../Api";
 
 export const All = () => {
-  const [tasks, setTasks] = useState<any[]>([]);
+// Initialize useState
+const [tasks, setTasks] = useState<any[]>([]);
 
-  const fetchAllTask = async () => {
-    try {
-      const response = await api.get("/todos");
-      setTasks(response);
-    } catch (error) {
-      console.error("Failed to get tasks:", error);
-    }
-  };
+// Function for fetching tasks
+const fetchAllTask = async () => {
+  try {
+    // Request all tasks from the backend
+    const response = await api.get("/todos");
 
-  useEffect(() => {
-    fetchAllTask();
-  }, []);
+    // Store the returned tasks in state
+    setTasks(response);
+
+  } catch (error) {
+    // Handle errors
+    console.error("Failed to get tasks:", error);
+  }
+};
+
+// Fetch tasks when the component loads
+useEffect(() => {
+  fetchAllTask();
+}, []);
 
   // Convert UTC deadline to Philippine Time
   const formatDeadline = (deadline: string) => {
