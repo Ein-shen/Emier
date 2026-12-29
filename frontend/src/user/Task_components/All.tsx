@@ -1,6 +1,8 @@
-
 import { useEffect, useState } from "react";
 import api from "../../Api";
+import { Trash } from "lucide-react";
+import { Pencil } from "lucide-react";
+
 
 export const All = () => {
 // Initialize useState
@@ -54,12 +56,20 @@ useEffect(() => {
               <th className="px-4 py-3 text-left border-b border-gray-300">
                 Task
               </th>
+             
               <th className="px-4 py-3 text-left border-b border-gray-300">
                 Deadline
               </th>
               <th className="px-4 py-3 text-left border-b border-gray-300">
                 Status
               </th>
+               <th className="px-4 py-3 text-left border-b border-gray-300">
+                button
+              </th>
+               <th className="px-4 py-3 text-left border-b border-gray-300">
+                created
+              </th>
+              
             </tr>
           </thead>
 
@@ -92,11 +102,20 @@ useEffect(() => {
                   {task.done ? "Completed" : "Pending"}
                 </td>
 
-                <td>
-                  <button className="">
+               <td className="flex items-center gap-4 px-4 py-4">
+                <input
+                  className="w-5 h-5 accent-violet-600 cursor-pointer"
+                  type="checkbox"
+                />
 
-                  </button>
-                </td>
+                <button className="text-gray-500 hover:text-violet-600 transition">
+                  <Pencil size={16} />
+                </button>
+
+                <button className="text-gray-500 hover:text-red-500 transition">
+                  <Trash size={16} />
+                </button>
+              </td>
               </tr>
             ))}
           </tbody>
