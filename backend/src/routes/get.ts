@@ -47,7 +47,8 @@ router.get("/api/todos/today", requireAuth, async (req, res) => {
   try{
     const { rows } = await pool.query(`
       SELECT * FROM todos
-      WHERE deadline >= CURRENT_DATE
+      WHERE user_id = $1
+        AND deadline >= CURRENT_DATE
         AND deadline < CURRENT_DATE + INTERVAL '1 day'
       ORDER BY deadline ASC
       `,[req.userId]);
@@ -63,15 +64,16 @@ router.get("/api/todos/today", requireAuth, async (req, res) => {
 //
 // Getting todos with overdue deadlines
 //
-router.get("/api/todos/overdue", async (_req, res) => {
+router.get("/api/todos/overdue", requireAuth, async (req, res) => {
   try {
     const { rows } = await pool.query(`
       SELECT *
       FROM todos
-      WHERE deadline < CURRENT_TIMESTAMP
+      WHERE user_id = $1 
+        AND deadline < CURRENT_TIMESTAMP
         AND done = false
       ORDER BY deadline ASC
-    `);
+    `, [req.userId]);
 
     res.json(rows);
   } catch (err) {
@@ -83,19 +85,21 @@ router.get("/api/todos/overdue", async (_req, res) => {
 //
 // Getting upcoming tasks in the todos
 //
-router.get("/api/todos/upcoming", async (_req, res) => {
+router.get("/api/todos/upcoming", requireAuth, async (req, res) => {
   try {
-    const { rows } = await pool.query(`
-      SELECT *
-      FROM todos
-      WHERE deadline >= CURRENT_DATE + INTERVAL '1 day'
-        AND done = false
-      ORDER BY deadline ASC
-    `);
+    const { rows } = await pool.query(
+      `SELECT *
+       FROM todos
+       WHERE user_id = $1
+         AND deadline >= CURRENT_DATE + INTERVAL '1 day'
+         AND done = false
+       ORDER BY deadline ASC`,
+      [req.userId]
+    );
 
     res.json(rows);
   } catch (err) {
-    console.error(err);
+    console.error("Failed to fetch upcoming tasks:", err);
     res.status(500).json({ error: "Server error" });
   }
 });
@@ -103,14 +107,15 @@ router.get("/api/todos/upcoming", async (_req, res) => {
 //
 // Getting the completed todos
 //
-router.get("/api/todos/completed", async (_req, res) => {
+router.get("/api/todos/completed", requireAuth, async (req, res) => {
   try {
     const { rows } = await pool.query(`
       SELECT *
       FROM todos
-      WHERE done = true
+      WHERE user_id = $1
+      AND done = true
       ORDER BY deadline DESC
-    `);
+    `, [req.userId]);
 
     res.json(rows);
   } catch (err) {
@@ -123,14 +128,15 @@ router.get("/api/todos/completed", async (_req, res) => {
 //
 // Getting the Pending todos
 //
-router.get("/api/todos/completed", async (_req, res) => {
+router.get("/api/todos/pending", requireAuth, async (req, res) => {
   try {
     const { rows } = await pool.query(`
       SELECT *
       FROM todos
-      WHERE done = false
+      WHERE user_id = $1
+      AND done = false
       ORDER BY deadline DESC
-    `);
+    `, [req.userId]);
 
     res.json(rows);
   } catch (err) {
