@@ -1,5 +1,3 @@
- 
-
 import { useEffect, useState } from "react";
 import api from "../../Api";
 
@@ -7,7 +5,7 @@ import api from "../../Api";
 export const Upcoming = () => {
   const [tasks, setTasks] = useState<any[]>([]);
 
-  const fetchTodayTasks = async () => {
+  const fetchUpcomingTasks = async () => {
     try {
       const response = await api.get("/todos/upcoming");
       setTasks(response);
@@ -17,7 +15,7 @@ export const Upcoming = () => {
   };
 
   useEffect(() => {
-    fetchTodayTasks();
+    fetchUpcomingTasks();
   }, []);
 
   // Convert UTC deadline to Philippine Time
