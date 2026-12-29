@@ -1,13 +1,128 @@
- 
+import { useEffect, useState } from "react";
+import api from "../../Api";
+import { Trash } from "lucide-react";
+import { Pencil } from "lucide-react";
+
 
 export const Delegated = () => {
+
+    // Initialize useState
+      const [tasks, setTasks] = useState<any[]>([]);
+
+      // Function for fetching tasks
+      const fetchDelegatedTask = async () => {
+        try {
+          // Request all tasks from the backend
+          const response = await api.get("/todos/delegated");
+
+          // Store the returned tasks in state
+          setTasks(response);
+
+        } catch (error) {
+          // Handle errors
+          console.error("Failed to get tasks:", error);
+        }
+      };
+
+      // Fetch tasks when the component loads
+      useEffect(() => {
+        fetchDelegatedTask();
+      }, []);
+
+        // Convert UTC deadline to Philippine Time
+        const formatDeadline = (deadline: string) => {
+          return new Date(deadline).toLocaleString("en-PH", {
+            timeZone: "Asia/Manila",
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+          });
+        };
+
   return (
     <div className="space-y-6">
       <div>
         <header className="font-bold text-md">
-          Delegated Task
+          All Task
         </header>
       </div>
+
+      <div>
+        <table className="w-full border-separate border-spacing-x-0 border-spacing-y-1">
+          <thead>
+            <tr>
+              <th className="px-4 py-3 text-left border-b border-gray-300">
+                Task
+              </th>
+             
+              <th className="px-4 py-3 text-left border-b border-gray-300">
+                Deadline
+              </th>
+              <th className="px-4 py-3 text-left border-b border-gray-300">
+                Status
+              </th>
+               <th className="px-4 py-3 text-left border-b border-gray-300">
+                button
+              </th>
+               <th className="px-4 py-3 text-left border-b border-gray-300">
+                created
+              </th>
+              
+            </tr>
+          </thead>
+
+          <tbody>
+            {tasks.map((task) => (
+              <tr key={task.id} className="bg-white">
+                <td className="px-4 py-4">
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`w-2.5 h-2.5 rounded-full ${
+                        task.priority === "High"
+                          ? "bg-red-600"
+                          : task.priority === "Medium"
+                          ? "bg-yellow-500"
+                          : task.priority === "Low"
+                          ? "bg-green-500"
+                          : "bg-gray-400"
+                      }`}
+                    />
+
+                    <span>{task.text}</span>
+                  </div>
+                </td>
+
+                <td className="px-4 py-4">
+                  {formatDeadline(task.deadline)}
+                </td>
+
+                <td className="px-4 py-4">
+                  {task.done ? "Completed" : "Pending"}
+                </td>
+
+               <td className="flex items-center gap-4 px-4 py-4">
+                <input
+                  className="w-5 h-5 accent-violet-600 cursor-pointer"
+                  type="checkbox"
+                />
+
+                <button className="text-gray-500 hover:text-violet-600 transition">
+                  <Pencil size={16} />
+                </button>
+
+                <button className="text-gray-500 hover:text-red-500 transition">
+                  <Trash size={16} />
+                </button>
+              </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
-  )
-}
+  );
+};
+
