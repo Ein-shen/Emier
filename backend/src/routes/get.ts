@@ -148,5 +148,21 @@ router.get("/api/todos/pending", requireAuth, async (req, res) => {
 //
 //Getting the delegated
 //
+router.get("/api/todos/delegated", requireAuth, async (req, res) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT *
+      FROM todos
+      WHERE user_id = $1
+      AND cc  IS NOT NULL
+      ORDER BY deadline DESC
+    `, [req.userId]);
+
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
 
 export default router;
