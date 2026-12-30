@@ -2,13 +2,14 @@
 import { useState, useEffect } from "react"
 import api from "../../Api"
 
-
+import { CalendarDays } from "lucide-react";
 
 
 export const Overdue = () => {
 
 
   const [tasks, setTasks] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
   const fetchTodayTasks = async () => {
     try {
@@ -16,6 +17,9 @@ export const Overdue = () => {
       setTasks(response);
     } catch (error) {
       console.error("Failed to get today's tasks:", error);
+    } finally {
+      // Runs whether the request succeeds or fails
+      setLoading(false);
     }
   };
 
@@ -39,11 +43,39 @@ export const Overdue = () => {
 
   return (
     <div className="space-y-6">
-      <div>
+
+      {/* LOADING */}
+      {loading && (
+        <div className="py-10 text-center text-sm theme-muted">
+          Loading tasks...
+        </div>
+      )}
+
+      {/* EMPTY STATE */}
+      {!loading && tasks.length === 0 && (
+        <div className="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center">
+          <CalendarDays
+            className="mx-auto mb-4 text-gray-400"
+            size={40}
+          />
+
+          <h2 className="text-lg font-semibold">
+            No overdue tasks yet
+          </h2>
+
+          <p className="mt-2 text-sm text-gray-500">
+            Create your first task now! Go to the Task page to get started.
+          </p>
+        </div>
+      )}
+      
+
+      {!loading && tasks.length > 0 && (
+      <div className="space-y-4">
         <header className="font-bold text-md">
           Overdue Task
         </header>
-      </div>
+    
 
       <div>
         <table className="w-full border-separate border-spacing-x-0 border-spacing-y-1">
@@ -100,6 +132,8 @@ export const Overdue = () => {
           </tbody>
         </table>
       </div>
+      </div>
+    )}
     </div>
-  )
-}
+  );
+};
