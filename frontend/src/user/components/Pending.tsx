@@ -39,6 +39,10 @@ export const Pending = () => {
     });
   };
 
+
+  const handleClick = (taskId: number) => {
+  navigate(`/dashboard/viewtask/${taskId}`);
+  };
   return (
     <div className="space-y-6">
       <header className="font-bold text-xl">
@@ -97,7 +101,9 @@ export const Pending = () => {
 
             <tbody>
               {tasks.map((task) => (
-                <tr key={task.id} className="bg-white">
+                <tr key={task.id} 
+                  onClick={() => handleClick(task.id)}
+                  className="bg-white cursor-pointer hover:bg-violet-50 transition">
                   <td className="px-4 py-4">
                     <div className="flex items-center gap-3">
                       <span
