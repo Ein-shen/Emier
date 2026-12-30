@@ -1,13 +1,13 @@
  
 import { useState, useEffect } from "react"
 import api from "../../Api"
-
+import { useNavigate } from "react-router-dom";
 import { CalendarDays } from "lucide-react";
 
 
 export const Overdue = () => {
 
-
+   const navigate = useNavigate();
   const [tasks, setTasks] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -40,6 +40,10 @@ export const Overdue = () => {
     });
   };
 
+
+  const handleClick = (taskId: number) => {
+    navigate(`/dashboard/viewtsak/${taskId}`)
+  }
 
   return (
     <div className="space-y-6">
@@ -95,7 +99,9 @@ export const Overdue = () => {
 
           <tbody>
             {tasks.map((task) => (
-              <tr key={task.id} className="bg-white">
+              <tr key={task.id} 
+                onClick={() => handleClick(task.id)}
+                className="bg-white cursor-pointer hover:bg-violet-50 transition">
                 <td className="px-4 py-4">
                   <div className="flex items-center gap-3">
                     <span
