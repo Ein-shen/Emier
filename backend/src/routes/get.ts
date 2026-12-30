@@ -173,4 +173,32 @@ router.get("/api/todos/delegated", requireAuth, async (req, res) => {
   }
 });
 
+//
+// Getting one task by its ID
+//
+router.get("/api/todos/:taskId", requireAuth, async (req, res) => {
+  try {
+    const { taskId } = req.params;
+
+    const { rows } = await pool.query(
+      `SELECT *
+       FROM todos
+       WHERE id = $1
+         AND user_id = $2`,
+      [taskId, req.userId]
+    );
+
+    if (rows.length === 0) {
+      res.status(404).json({ error: "Task not found" });
+      return;
+    }
+
+    res.json(rows[0]);
+
+  } catch (error) {
+    console.error("Failed to fetch task:", error);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
 export default router;
