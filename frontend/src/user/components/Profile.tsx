@@ -1,15 +1,52 @@
 
 import { User, Mail, Camera, Edit2 } from "lucide-react";
+import api from "../../Api";
+import { useEffect, useState } from "react";
+
+
 
 export const Profile = () => {
+  // Stores the logged-in user's information.
+const [profile, setProfile] = useState<any>(null);
+
+  // Tracks whether the profile information is still loading.
+  const [loading, setLoading] = useState(true);
+
+  // Get the logged-in user's information from the backend.
+  const fetchMe = async () => {
+    try {
+      const response = await api.get("/me");
+
+      // Save the API response into the profile state.
+      setProfile(response);
+    } catch (error) {
+      console.error("Failed to get profile:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Fetch the profile once when the component loads.
+  useEffect(() => {
+    fetchMe();
+  }, []);
+
+  // Show a loading message while fetching the user.
+  if (loading) {
+    return <div className="py-10 text-center theme-muted">Loading profile...</div>;
+  }
+
+  // Show a message if no user information was returned.
+  if (!profile) {
+    return <div className="py-10 text-center theme-muted">Unable to load profile.</div>;
+  }
+
   return (
     <div className="space-y-8">
 
       {/* PAGE HEADER */}
       <div>
-        <h1 className="font-bold text-xl theme-text">
-          Profile
-        </h1>
+        <h1 className="font-bold text-xl theme-text">Profile</h1>
         <p className="text-sm theme-muted mt-1">
           Manage your personal information.
         </p>
@@ -33,11 +70,13 @@ export const Profile = () => {
           {/* USER INFORMATION */}
           <div className="text-center sm:text-left flex-1">
             <h2 className="text-xl font-bold theme-text">
-              Your Name
+              {profile.username}
             </h2>
+
             <p className="text-sm theme-muted mt-1">
-              your.email@example.com
+              {profile.email}
             </p>
+
             <span className="inline-block mt-3 text-xs font-semibold text-violet-700 bg-purple-100 px-3 py-1 rounded-full">
               Account Member
             </span>
@@ -65,26 +104,30 @@ export const Profile = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
+          {/* FULL NAME */}
           <div className="flex items-center gap-3 p-4 rounded-xl bg-slate-50">
             <div className="p-3 rounded-lg bg-purple-100 text-violet-600">
               <User size={20} />
             </div>
+
             <div>
               <p className="text-xs theme-muted">Full Name</p>
               <p className="font-semibold text-sm theme-text">
-                Your Name
+                {profile.username}
               </p>
             </div>
           </div>
 
+          {/* EMAIL ADDRESS */}
           <div className="flex items-center gap-3 p-4 rounded-xl bg-slate-50">
             <div className="p-3 rounded-lg bg-purple-100 text-violet-600">
               <Mail size={20} />
             </div>
+
             <div>
               <p className="text-xs theme-muted">Email Address</p>
               <p className="font-semibold text-sm theme-text">
-                your.email@example.com
+                {profile.email}
               </p>
             </div>
           </div>
