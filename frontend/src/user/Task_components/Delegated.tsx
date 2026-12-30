@@ -3,8 +3,10 @@ import api from "../../Api";
 import { Trash } from "lucide-react";
 import { Pencil } from "lucide-react";
 import { CalendarDays } from "lucide-react";
-
+import { useNavigate } from "react-router-dom";
 export const Delegated = () => {
+
+    const navigate = useNavigate();
 
     // Initialize useState
       const [tasks, setTasks] = useState<any[]>([]);
@@ -32,6 +34,12 @@ export const Delegated = () => {
       useEffect(() => {
         fetchDelegatedTask();
       }, []);
+
+      // Redirect to the selected task
+      const handleClick = (taskId: number) => {
+        navigate(`/dashboard/viewtask/${taskId}`);
+      };
+
 
         // Convert UTC deadline to Philippine Time
         const formatDeadline = (deadline: string) => {
@@ -105,7 +113,9 @@ export const Delegated = () => {
 
           <tbody>
             {tasks.map((task) => (
-              <tr key={task.id} className="bg-white">
+              <tr key={task.id} 
+                onClick={() => handleClick(task.id)}
+                className="bg-white cursor-pointer hover:bg-violet-50 transition">
                 <td className="px-4 py-4">
                   <div className="flex items-center gap-3">
                     <span
