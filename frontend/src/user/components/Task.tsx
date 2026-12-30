@@ -1,9 +1,10 @@
 
-import { useState, type FormEvent } from 'react'
+import { useState, useEffect, type FormEvent } from 'react'
 import { Plus, X, CalendarDays } from 'lucide-react'
 import { useNavigate, useLocation, Outlet } from 'react-router-dom'
 import api from '../../Api'
 
+// Task navigation filters
 const filters = [
   { label: 'All', path: '/dashboard/task' },
   { label: 'Today', path: '/dashboard/task/today' },
@@ -12,9 +13,11 @@ const filters = [
   { label: 'Delegated', path: '/dashboard/task/delegated' },
 ]
 
+// Reusable styles for form inputs
 const inputClass =
   'w-full rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100'
 
+// Reusable styles for form labels
 const labelClass =
   'block space-y-2 text-sm font-semibold text-gray-700'
 
@@ -22,39 +25,80 @@ export const Task = () => {
   const navigate = useNavigate()
   const location = useLocation()
 
+  // Controls whether the New Task modal is visible
   const [showNewTask, setShowNewTask] = useState(false)
+
+  // Stores the selected task priority
   const [priority, setPriority] = useState('Medium')
+
+  // Controls the submit button while saving a task
   const [saving, setSaving] = useState(false)
 
-  // Close the modal and reset the priority
+  // Tracks whether tasks are currently being fetched
+  const [loading, setLoading] = useState(true)
+
+  // Tracks whether the logged-in user has any tasks
+  const [hasTasks, setHasTasks] = useState(false)
+
+  // Fetch the logged-in user's tasks when the component loads
+  useEffect(() => {
+    const fetchTasks = async () => {
+      try {
+        // Start the loading state
+        setLoading(true)
+
+        // Request all tasks from the authenticated backend endpoint
+        const result = await api.get('/todos')
+
+        // Check if the user has at least one task
+        setHasTasks(result.length > 0)
+
+      } catch (error) {
+        // Log an error if the backend request fails
+        console.error('Failed to fetch tasks:', error)
+
+      } finally {
+        // Stop loading whether the request succeeds or fails
+        setLoading(false)
+      }
+    }
+
+    fetchTasks()
+  }, [])
+
+  // Close the modal and reset the priority to Medium
   const closeModal = () => {
     setShowNewTask(false)
     setPriority('Medium')
   }
 
-  // Submit a new task
+  // Handle the creation of a new task
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    // Collect all form inputs, including the uploaded PDF
+    // Collect all form inputs, including the uploaded file
     const data = new FormData(e.currentTarget)
 
-    // Add the selected priority
+    // Add the selected priority to the form data
     data.set('priority', priority)
 
-    // Convert the deadline into an ISO date
+    // Convert the selected deadline into an ISO date
     data.set(
       'deadline',
       new Date(String(data.get('deadline'))).toISOString()
     )
 
+    // Prevent multiple submissions while saving
     setSaving(true)
 
     try {
-      // Send the task with the Firebase authentication token
+      // Send the new task to the backend with Firebase authentication
       const result = await api.post('/todos', data)
 
-      // Check whether the email notification was sent
+      // The user now has at least one task
+      setHasTasks(true)
+
+      // Check whether the email notification was sent successfully
       if (!result.emailSent) {
         alert('Task saved, but the email failed')
       }
@@ -63,6 +107,7 @@ export const Task = () => {
       closeModal()
 
     } catch (error) {
+      // Display an error if the task could not be created
       console.error('Failed to create task:', error)
 
       alert(
@@ -72,6 +117,7 @@ export const Task = () => {
       )
 
     } finally {
+      // Allow the user to submit another task
       setSaving(false)
     }
   }
@@ -79,10 +125,11 @@ export const Task = () => {
   return (
     <div className="space-y-8">
 
-      {/* Header */}
+      {/* HEADER */}
       <header className="flex items-center justify-between">
         <h1 className="text-xl font-bold">Tasks</h1>
 
+        {/* Opens the New Task modal */}
         <button
           onClick={() => setShowNewTask(true)}
           className="theme-primary flex items-center gap-1 rounded-md p-2 text-xs font-bold"
@@ -92,44 +139,91 @@ export const Task = () => {
         </button>
       </header>
 
-      {/* Task Tabs */}
-      <div className="flex w-full gap-2 overflow-x-auto border-b theme-border-1">
-        {filters.map((filter) => {
-          const isActive = location.pathname === filter.path
+      {/* LOADING STATE */}
+      {loading && (
+        <div className="py-10 text-center text-sm theme-muted">
+          Loading tasks...
+        </div>
+      )}
 
-          return (
-            <button
-              key={filter.label}
-              onClick={() => navigate(filter.path)}
-              className={`relative shrink-0 px-5 py-3 text-sm font-semibold ${
-                isActive
-                  ? 'text-black'
-                  : 'text-gray-500 hover:text-black'
-              }`}
-            >
-              {filter.label}
+      {/* NO DATA: Display when the user has zero tasks */}
+      {!loading && !hasTasks && (
+        <div className="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center">
 
-              {isActive && (
-                <span className="absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-black" />
-              )}
-            </button>
-          )
-        })}
-      </div>
+          <CalendarDays
+            className="mx-auto mb-4 text-gray-400"
+            size={40}
+          />
 
-      <Outlet />
+          <h2 className="text-lg font-semibold">
+            No task yet
+          </h2>
 
-      {/* New Task Modal */}
+          <p className="mt-2 text-sm text-gray-500">
+            Create your first task and start organizing your work.
+          </p>
+
+          {/* Opens the same modal used by the New Task button */}
+          <button
+            onClick={() => setShowNewTask(true)}
+            className="mt-5 rounded-lg theme-muted px-4 py-2 theme-primary         font-bold"
+          >
+            Let's get started!
+          </button>
+        </div>
+      )}
+
+      {/* HAS DATA: Display filters and selected task page */}
+      {!loading && hasTasks && (
+        <>
+          {/* Task Navigation Filters */}
+          <div className="flex w-full gap-2 overflow-x-auto border-b theme-border-1">
+
+            {filters.map((filter) => {
+
+              // Check whether the current URL matches this filter
+              const isActive = location.pathname === filter.path
+
+              return (
+                <button
+                  key={filter.label}
+                  onClick={() => navigate(filter.path)}
+                  className={`relative shrink-0 px-5 py-3 text-sm font-semibold ${
+                    isActive
+                      ? 'text-black'
+                      : 'text-gray-500 hover:text-black'
+                  }`}
+                >
+                  {filter.label}
+
+                  {/* Underline the currently selected filter */}
+                  {isActive && (
+                    <span className="absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-black" />
+                  )}
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Displays All, Today, Upcoming, Overdue, or Delegated */}
+          <Outlet />
+        </>
+      )}
+
+      {/* NEW TASK MODAL */}
       {showNewTask && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4">
 
           <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
 
-            <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-xl font-bold text-gray-900">
+            {/* Modal Header */}
+            <div className="mb-6 flex items-center justify-between ">
+
+              <h2 className="text-xl font-bold text-gray-900 ">
                 Create Task
               </h2>
 
+              {/* Closes the modal */}
               <button
                 type="button"
                 onClick={closeModal}
@@ -139,9 +233,10 @@ export const Task = () => {
               </button>
             </div>
 
+            {/* Task Creation Form */}
             <form onSubmit={handleSubmit} className="space-y-5">
 
-              {/* Task Title */}
+              {/* TASK TITLE */}
               <label className={labelClass}>
                 Task Title
 
@@ -153,7 +248,7 @@ export const Task = () => {
                 />
               </label>
 
-              {/* Description */}
+              {/* TASK DESCRIPTION */}
               <label className={labelClass}>
                 Description
 
@@ -165,13 +260,16 @@ export const Task = () => {
                 />
               </label>
 
-              {/* Priority */}
+              {/* TASK PRIORITY */}
               <div className="space-y-2">
+
                 <label className="block text-sm font-semibold text-gray-700">
                   Urgency
                 </label>
 
                 <div className="grid grid-cols-3 gap-3">
+
+                  {/* Generate the High, Medium, and Low priority buttons */}
                   {['High', 'Medium', 'Low'].map((item) => (
                     <button
                       key={item}
@@ -194,11 +292,13 @@ export const Task = () => {
                       {item}
                     </button>
                   ))}
+
                 </div>
               </div>
 
-              {/* Deadline */}
+              {/* TASK DEADLINE */}
               <label className={labelClass}>
+
                 <span className="flex items-center gap-2">
                   <CalendarDays size={16} />
                   Due Date and Time
@@ -212,7 +312,7 @@ export const Task = () => {
                 />
               </label>
 
-              {/* Email */}
+              {/* USER EMAIL */}
               <label className={labelClass}>
                 Your Email
 
@@ -224,7 +324,7 @@ export const Task = () => {
                 />
               </label>
 
-              {/* CC Emails */}
+              {/* CC EMAILS */}
               <label className={labelClass}>
                 CC Emails (1–10)
 
@@ -236,8 +336,9 @@ export const Task = () => {
                 />
               </label>
 
-              {/* File Upload */}
+              {/* FILE UPLOAD */}
               <label className="border cursor-pointer border-gray-200 p-2 rounded-md block space-y-2 text-sm font-semibold text-gray-700">
+
                 Select a file.
 
                 <input
@@ -248,9 +349,10 @@ export const Task = () => {
                 />
               </label>
 
-              {/* Form Buttons */}
+              {/* FORM ACTION BUTTONS */}
               <div className="flex justify-end gap-3 border-t border-gray-100 pt-5">
 
+                {/* Cancel task creation */}
                 <button
                   type="button"
                   onClick={closeModal}
@@ -259,6 +361,7 @@ export const Task = () => {
                   Cancel
                 </button>
 
+                {/* Submit the task */}
                 <button
                   type="submit"
                   disabled={saving}
