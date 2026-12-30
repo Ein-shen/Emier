@@ -24,17 +24,25 @@ router.get("/api/todos", requireAuth, async (req, res) => {
 });
 
 
-// Get logged-in user
-router.get("/api/users", requireAuth, async (req, res) => {
+// Get the currently logged-in user's information
+router.get("/api/me", requireAuth, async (req, res) => {
   try {
+    // Find the user in PostgreSQL using their ID.
+    // req.userId is assigned by the requireAuth middleware.
     const { rows } = await pool.query(
       "SELECT id, username, email FROM users WHERE id = $1",
       [req.userId]
     );
 
+    // Return the user's information.
+    // If no user is found, return null instead.
     res.json(rows[0] || null);
+
   } catch (err) {
+    // Display the error in the backend terminal for debugging.
     console.error(err);
+
+    // Send an error response to the frontend.
     res.status(500).json({ error: "Server Error" });
   }
 });
