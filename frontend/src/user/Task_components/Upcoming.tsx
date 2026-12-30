@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import api from "../../Api";
 import { CalendarDays } from "lucide-react";
 
-
+import { useNavigate } from "react-router-dom";
 export const Upcoming = () => {
   const [tasks, setTasks] = useState<any[]>([]);
    const [loading, setLoading] = useState(true);
-
+  const navigate = useNavigate();
   const fetchUpcomingTasks = async () => {
     try {
       const response = await api.get("/todos/upcoming");
@@ -36,7 +36,10 @@ export const Upcoming = () => {
     });
   };
 
-
+      // Redirect to the selected task
+      const handleClick = (taskId: number) => {
+        navigate(`/dashboard/viewtask/${taskId}`);
+      };
   return (
     <div className="space-y-6">
 
@@ -91,7 +94,9 @@ export const Upcoming = () => {
 
           <tbody>
             {tasks.map((task) => (
-              <tr key={task.id} className="bg-white">
+              <tr key={task.id} 
+              onClick={() => handleClick(task.id)}
+                className="bg-white cursor-pointer hover:bg-violet-50 transition">
                 <td className="px-4 py-4">
                   <div className="flex items-center gap-3">
                     <span
