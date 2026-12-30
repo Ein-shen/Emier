@@ -28,6 +28,7 @@ import { Today } from './user/Task_components/Today'
 import { Upcoming } from './user/Task_components/Upcoming'
 import { Overdue } from './user/Task_components/Overdue'
 import { Delegated } from './user/Task_components/Delegated'
+import { ViewTask } from './user/Task_components/ViewTask'
 
 function App() {
   const [user, setUser] = useState<User | null>(null)
@@ -89,7 +90,7 @@ function App() {
         <Route path="support" element={<Support />} />
         <Route path="pending" element={<Pending />} />
         <Route path="completed" element={<Completed />} />
-
+        <Route path="viewtask/:taskId" element={<ViewTask />} />
         {/* Task pages */}
         <Route path="task" element={<Task />}>
           <Route index element={<All />} />
@@ -97,6 +98,7 @@ function App() {
           <Route path="upcoming" element={<Upcoming />} />
           <Route path="overdue" element={<Overdue />} />
           <Route path="delegated" element={<Delegated />} />
+          
         </Route>
       </Route>
 
