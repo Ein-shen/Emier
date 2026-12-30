@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import api from "../../Api";
-
+ 
 export const ViewTask = () => {
   const { taskId } = useParams();
   const [task, setTask] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+ 
 
   useEffect(() => {
     const fetchTask = async () => {
@@ -38,6 +39,9 @@ export const ViewTask = () => {
   if (loading) return <p>Loading task...</p>;
 
   if (!task) return <p>Task not found.</p>;
+
+
+  
 
   return (
 
