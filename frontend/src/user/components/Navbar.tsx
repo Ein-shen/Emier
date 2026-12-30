@@ -3,13 +3,39 @@ import { useNavigate, useLocation } from "react-router-dom"
 import {  ChevronRight, Settings, Shield, LogOut } from "lucide-react"
 import { Signout } from "../Signout"
 import { Search } from "lucide-react"
+import api from "../../Api"
+
 export const Navbar = () => {
   const navigate = useNavigate()
   const location = useLocation()
 
+  const [profile, setProfile] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+
   const [showAccount, setShowAccount] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
+   // Get the logged-in user's information from the backend.
+    const fetchMe = async () => {
+      try {
+        const response = await api.get("/me");
 
+        // Save the API response into the profile state.
+        setProfile(response);
+      } catch (error) {
+        console.error("Failed to get profile:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+
+      // Fetch the profile once when the component loads.
+      useEffect(() => {
+        fetchMe();
+      }, []);
+
+    
   useEffect(() => {
     setShowAccount(false)
   }, [location.pathname])
@@ -43,6 +69,16 @@ export const Navbar = () => {
     navigate(path)
   }
 
+     // Show a loading message while fetching the user.
+      if (loading) {
+        return <div className="py-10 text-center theme-muted">Loading profile...</div>;
+      }
+
+      // Show a message if no user information was returned.
+      if (!profile) {
+        return <div className="py-10 text-center theme-muted">Unable to load profile.</div>;
+      }
+
   return (
     <header
       className="
@@ -63,6 +99,10 @@ export const Navbar = () => {
           aria-label="Open profile"
           className="h-8 w-8 rounded-full border sm:h-10 sm:w-10"
         />
+
+        <h1  className="text-md font-bold">
+         <span className="text-md font-semibold">{profile.username}</span>
+        </h1>
 
         {/* <button
           type="button"
